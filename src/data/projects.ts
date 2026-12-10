@@ -1,0 +1,1182 @@
+import type { Language } from './translations';
+
+export interface CaseStudyDetails {
+  roleResponsibility: string;
+  keyMetrics: string[];
+  architectureNotes: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: 'System & PM' | 'Web & Fullstack' | 'UI/UX & Design';
+  roles: string[];
+  period: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  deliverables: string[];
+  techStack: string[];
+  workflowSteps: string[];
+  image?: string;
+  demoUrl?: string;
+  docUrl?: string;
+  accentColor: string;
+  mermaidDiagram?: string;
+  caseStudyDetails?: CaseStudyDetails;
+}
+
+export interface VJShowreelItem {
+  title: string;
+  tool: string;
+  category: string;
+  specs: string[];
+  description: string;
+  setupDetails?: {
+    resolution: string;
+    protocol: string;
+    pipeline: { stage: string; detail: string }[];
+  };
+}
+
+export type StageThemeId = 'cyber-cyan' | 'resolume-magenta' | 'matrix-emerald';
+
+export interface StageThemePreset {
+  id: StageThemeId;
+  name: string;
+  tagline: string;
+  swatchClass: string;
+}
+
+export interface LiveArsenalItem {
+  tool: string;
+  role: string;
+  description: string;
+}
+
+const stageThemePresetsByLang: Record<Language, StageThemePreset[]> = {
+  id: [
+    {
+      id: 'cyber-cyan',
+      name: 'Cyber Cyan',
+      tagline: 'Pendar Arsitektur Sistem',
+      swatchClass: 'bg-cyan-400',
+    },
+    {
+      id: 'resolume-magenta',
+      name: 'Resolume Magenta',
+      tagline: 'Cahaya Panggung Neon',
+      swatchClass: 'bg-fuchsia-400',
+    },
+    {
+      id: 'matrix-emerald',
+      name: 'Matrix Emerald',
+      tagline: 'Laser Telemetri Teal',
+      swatchClass: 'bg-emerald-400',
+    },
+  ],
+  en: [
+    {
+      id: 'cyber-cyan',
+      name: 'Cyber Cyan',
+      tagline: 'System Architecture Glow',
+      swatchClass: 'bg-cyan-400',
+    },
+    {
+      id: 'resolume-magenta',
+      name: 'Resolume Magenta',
+      tagline: 'Neon Stage Lighting',
+      swatchClass: 'bg-fuchsia-400',
+    },
+    {
+      id: 'matrix-emerald',
+      name: 'Matrix Emerald',
+      tagline: 'Teal Telemetry Laser',
+      swatchClass: 'bg-emerald-400',
+    },
+  ],
+};
+
+export const stageThemePresets: StageThemePreset[] = stageThemePresetsByLang.id;
+
+export function getStageThemePresets(lang: Language): StageThemePreset[] {
+  return stageThemePresetsByLang[lang];
+}
+
+const projectsByLang: Record<Language, Project[]> = {
+  id: [
+    {
+      id: 'boysan-multimedia',
+      title: 'Boysan Multimedia',
+      subtitle: 'Platform Profil Perusahaan & Portofolio Layanan',
+      category: 'System & PM',
+      roles: ['Project Manager', 'System Analyst'],
+      period: 'Proyek Semester 3',
+      summary:
+        'Memimpin perencanaan proyek dan perancangan arsitektur sistem untuk website portofolio layanan multimedia profesional.',
+      problem:
+        'Boysan Multimedia membutuhkan platform digital terpusat untuk menampilkan katalog layanan produksi acara dan portofolio visual kepada calon klien secara profesional.',
+      solution:
+        'Menyusun timeline kerja tim, mengelola alokasi tugas, serta merancang alur sistem (flowchart, use case, dan struktur database konten) sebelum tahap pengembangan.',
+      deliverables: [
+        'Project Charter & Timeline Sprint',
+        'System Requirement Specification (SRS)',
+        'Use Case & Activity Diagram',
+        'Website Portofolio Terintegrasi',
+      ],
+      techStack: ['System Analysis', 'Project Management', 'UML / BPMN', 'Figma', 'Web Tech'],
+      workflowSteps: [
+        'Inisiasi & Project Charter',
+        'Pemodelan UML, Use Case & SRS',
+        'Alokasi Sprint & Pengembangan',
+        'UAT & Peluncuran Platform',
+      ],
+      image: '/projects/boysan.png',
+      accentColor: 'from-cyan-500 to-blue-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Bertindak sebagai Project Manager sekaligus System Analyst: menyusun Project Charter, membagi sprint tim, serta merancang SRS, Use Case, dan Activity Diagram sebelum fase pengembangan.',
+        keyMetrics: [
+          'Project Charter & Sprint Timeline Tersusun',
+          'SRS & Pemodelan UML Terdokumentasi',
+          'Katalog Portofolio & Alur Inquiry Terpusat',
+        ],
+        architectureNotes:
+          'Menggunakan pendekatan architecture-first agar struktur kategori layanan event, manajemen aset portofolio, dan alur masuk inquiry calon klien terdefinisi rapi sebelum tahap implementasi web.',
+      },
+      mermaidDiagram: `flowchart LR
+    C(["Calon Klien"]) -->|"Akses Platform"| L["Landing Page & Profil"]
+    L --> P["Katalog Layanan & Portofolio"]
+    P --> F["Form Inquiry Proyek"]
+    F -->|"Validasi Brief"| V{"Brief Lengkap?"}
+    V -->|"Tidak"| F
+    V -->|"Ya"| DB[("Database Inquiry & Media")]
+    A(["Admin / PM"]) -->|"Kelola Konten"| CMS["Dashboard Portofolio"]
+    CMS <--> DB
+    DB -->|"Notifikasi Masuk"| A
+    A -->|"Follow-up & Proposal"| C`,
+    },
+    {
+      id: 'spasi-webgis',
+      title: 'SPASI (System Information Geography)',
+      subtitle: 'WebGIS Business Location Assistant untuk UMKM',
+      category: 'System & PM',
+      roles: ['System Analyst', 'Quality Assurance (QA)'],
+      period: 'Proyek Akademik & Analitis',
+      summary:
+        'Sistem Informasi Geografis berbasis web yang membantu calon pelaku UMKM menganalisis dan menentukan titik lokasi usaha paling strategis.',
+      problem:
+        'Calon pelaku UMKM sering kesulitan menentukan lokasi bisnis yang potensial karena minimnya data spasial mengenai keramaian, kompetitor, dan aksesibilitas.',
+      solution:
+        'Merancang logika analisis spasial berbasis WebGIS serta menyusun skenario pengujian (Test Case & Black-Box Testing) untuk memastikan akurasi pemetaan dan keandalan fitur.',
+      deliverables: [
+        'Arsitektur Alur Data Spasial',
+        'Dokumen Skenario Pengujian (Test Plan & Test Cases)',
+        'Laporan Bug & Validasi Fungsionalitas WebGIS',
+      ],
+      techStack: ['WebGIS', 'System Analysis', 'Black-Box Testing', 'QA Documentation', 'Spatial Data'],
+      workflowSteps: [
+        'Input Titik Koordinat UMKM',
+        'Analisis Radius & Kompetitor WebGIS',
+        'Validasi QA & Black-Box Testing',
+        'Rekomendasi Lokasi Strategis',
+      ],
+      image: '/projects/spasi.png',
+      docUrl: '/docs/spasi-report.pdf',
+      accentColor: 'from-emerald-500 to-teal-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Berperan sebagai System Analyst dan Quality Assurance (QA): merancang logika pemrosesan data spasial WebGIS serta menyusun Test Plan, Test Cases, dan validasi Black-Box Testing.',
+        keyMetrics: [
+          'Arsitektur Alur Data Spasial Terpetakan',
+          'Test Plan & Skenario Black-Box Testing Lengkap',
+          'Validasi Akurasi Radius & Layer Kompetitor',
+        ],
+        architectureNotes:
+          'Memisahkan pipeline input koordinat pengguna, kalkulasi buffer radius geografis, dan overlay layer keramaian/kompetitor sehingga tiap komponen dapat diverifikasi independen melalui skenario QA.',
+      },
+      mermaidDiagram: `flowchart LR
+    U(["Calon Pelaku UMKM"]) --> Pin["Input Titik Koordinat Lokasi"]
+    Pin --> Radius["Analisis Radius & Zona Spasial WebGIS"]
+    Radius --> Layer["Overlay Data Keramaian, Kompetitor & Akses"]
+    Layer --> Score["Kalkulasi Skor Potensi Lokasi"]
+    Score --> QA{"Validasi QA & Black-Box Testing"}
+    QA -->|"Bug / Deviasi Peta"| Fix["Catat Bug Report & Kalibrasi Layer"]
+    Fix --> Radius
+    QA -->|"Lolos Test Case"| Out(["Rekomendasi Lokasi Strategis"])`,
+    },
+    {
+      id: 'sprd-lab',
+      title: 'SPRD.Lab',
+      subtitle: 'Platform Pemesanan Jasa Desain Kreatif & Editing',
+      category: 'System & PM',
+      roles: ['System Analyst'],
+      period: 'Proyek Desain Sistem',
+      summary:
+        'Perancangan sistem pemesanan jasa desain grafis dan video editing yang terstruktur untuk mempermudah alur komunikasi klien dan kreator.',
+      problem:
+        'Proses pemesanan jasa desain dan editing secara manual sering menimbulkan miskomunikasi brief, revisi tidak terkontrol, dan keterlambatan jadwal.',
+      solution:
+        'Menganalisis kebutuhan bisnis dan merancang alur pemesanan end-to-end mulai dari pengisian brief, pelacakan status revisi, hingga pengiriman hasil akhir.',
+      deliverables: [
+        'Business Process Modeling (BPMN)',
+        'Entity Relationship Diagram (ERD)',
+        'Wireframe Alur Pemesanan Klien',
+      ],
+      techStack: ['System Analysis', 'ERD & Flowchart', 'Requirement Engineering', 'UI Wireframing'],
+      workflowSteps: [
+        'Analisis Kebutuhan & Brief Klien',
+        'Pemodelan BPMN & Struktur ERD',
+        'Wireframe Alur Order & Revisi',
+        'Validasi Spesifikasi Klien–Kreator',
+      ],
+      image: '/projects/sprd-lab.png',
+      docUrl: '/docs/sprd-lab-doc.pdf',
+      accentColor: 'from-purple-500 to-pink-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Memimpin analisis proses bisnis sebagai System Analyst: memodelkan BPMN end-to-end, merancang struktur data ERD, dan menyusun wireframe alur order serta manajemen revisi.',
+        keyMetrics: [
+          'Model BPMN Alur Klien–Kreator End-to-End',
+          'Skema Relasional ERD Order, Brief & Revisi',
+          'Alur Pelacakan Status Pengerjaan Terstruktur',
+        ],
+        architectureNotes:
+          'Menerapkan alur status order terstruktur (Pending → Draft → Revisi → Approved) yang mengikat setiap file deliverable dengan catatan revisi klien agar proses iterasi tetap terkendali.',
+      },
+      mermaidDiagram: `sequenceDiagram
+    autonumber
+    actor Klien
+    participant Portal as Portal SPRD.Lab
+    participant SA as System Queue & DB
+    participant Kreator as Tim Desain / Editor
+
+    Klien->>Portal: Isi Form Order & Creative Brief
+    Portal->>SA: Simpan Order (Pending Review)
+    SA-->>Kreator: Notifikasi Brief Baru
+    Kreator->>Portal: Upload Draft Preview v1
+    Portal-->>Klien: Notifikasi Tinjau Draft
+    alt Perlu Revisi
+        Klien->>Portal: Kirim Catatan Revisi Terstruktur
+        Portal->>SA: Update Counter & Log Revisi
+        SA-->>Kreator: Teruskan Task Revisi
+        Kreator->>Portal: Upload Final Revisi
+    else Disetujui Klien
+        Klien->>Portal: Konfirmasi Approval Final
+    end
+    Portal->>SA: Ubah Status (Completed)
+    Portal-->>Klien: Buka Akses Unduh File Final`,
+    },
+    {
+      id: 'ratu-komputer',
+      title: 'Ratu Komputer',
+      subtitle: 'Antarmuka Web Storefront & Katalog Digital',
+      category: 'UI/UX & Design',
+      roles: ['UI/UX Designer', 'Frontend Developer'],
+      period: 'Proyek Pengembangan Web',
+      summary:
+        'Perancangan antarmuka pengguna dan implementasi frontend berbasis Laravel untuk kebutuhan digitalisasi toko komputer.',
+      problem:
+        'Diperlukan tampilan antarmuka web yang bersih, mudah dinavigasi oleh pelanggan awam, serta terstruktur rapi untuk menampilkan produk dan layanan.',
+      solution:
+        'Mendesain prototipe UI/UX yang responsif dan mengonversinya menjadi tampilan frontend fungsional menggunakan Laravel Blade dan CSS.',
+      deliverables: [
+        'Desain & Prototipe UI/UX',
+        'Tampilan Frontend Responsif (Laravel Blade)',
+        'Struktur Navigasi Katalog Produk',
+      ],
+      techStack: ['Laravel', 'Blade Template', 'UI/UX Design', 'Figma', 'HTML/CSS'],
+      workflowSteps: [
+        'Audit Katalog & Arsitektur Info',
+        'Desain UI/UX & Prototipe Figma',
+        'Implementasi Blade & Responsive CSS',
+        'Uji Kenyamanan Navigasi Pelanggan',
+      ],
+      image: '/projects/ratu-komputer.png',
+      accentColor: 'from-amber-500 to-orange-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Bertanggung jawab sebagai UI/UX Designer sekaligus Frontend Developer: merancang struktur navigasi toko, mendesain prototipe di Figma, dan mengimplementasikan views responsif di Laravel Blade.',
+        keyMetrics: [
+          'Prototipe UI/UX Responsif Desktop & Mobile',
+          'Implementasi Frontend Terstruktur dengan Laravel Blade',
+          'Pemisahan Jalur Katalog Produk & Layanan Servis',
+        ],
+        architectureNotes:
+          'Mengelompokkan arsitektur informasi menjadi dua jalur utama—eksplorasi katalog perangkat dan informasi layanan servis—dengan komponen Blade modular sehingga mudah diperbarui pihak toko.',
+      },
+      mermaidDiagram: `flowchart TD
+    Start(["Pengunjung Website"]) --> Home["Beranda Storefront Ratu Komputer"]
+    Home --> Menu{"Pilih Layanan Utama"}
+    Menu -->|"Belanja Perangkat"| Cat["Halaman Katalog Produk"]
+    Cat --> Filter["Filter Kategori & Spesifikasi"]
+    Filter --> Detail["Detail Produk & Harga"]
+    Detail -->|"Tanya / Order"| WA["Konfirmasi via WhatsApp / Store"]
+    Menu -->|"Servis & Perbaikan"| Svc["Halaman Layanan Servis"]
+    Svc --> Info["Estimasi Jenis Kerusakan & Biaya"]
+    Info -->|"Ajukan Jadwal"| WA`,
+    },
+    {
+      id: 'hen-multimedia',
+      title: 'HenMultimedia',
+      subtitle: 'Sistem Penyewaan Alat Vendor & Pemesanan Dinamis',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer'],
+      period: 'Proyek Fullstack Web',
+      summary:
+        'Pengembangan website dinamis secara penuh untuk sistem pemesanan dan penyewaan peralatan vendor event & multimedia.',
+      problem:
+        'Pencatatan ketersediaan alat vendor dan pemesanan sewa secara manual berisiko menyebabkan bentrok jadwal alat (double booking).',
+      solution:
+        'Membangun aplikasi web dinamis dari sisi frontend hingga manajemen database backend untuk katalog alat, form pemesanan, dan pengelolaan data transaksi vendor.',
+      deliverables: [
+        'Aplikasi Web Dinamis (Frontend & Backend)',
+        'Database Katalog Alat & Manajemen Order',
+        'Dashboard Pengelolaan Pesanan Vendor',
+      ],
+      techStack: ['Fullstack Web', 'Database Design', 'CRUD System', 'PHP / JavaScript', 'Responsive UI'],
+      workflowSteps: [
+        'Perancangan Skema DB & Katalog Alat',
+        'Pengembangan Form Pemesanan Dinamis',
+        'Validasi Jadwal Anti-Double Booking',
+        'Dashboard Pengelolaan Order Vendor',
+      ],
+      image: '/projects/hen-multimedia.png',
+      accentColor: 'from-rose-500 to-red-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Mengemban peran Fullstack Developer penuh: merancang relasi database vendor, membangun backend CRUD inventaris & transaksi sewa, validasi ketersediaan jadwal, dan dashboard operasional.',
+        keyMetrics: [
+          'Sistem CRUD Katalog & Order Vendor Terintegrasi',
+          'Validasi Ketersediaan Tanggal Anti-Double Booking',
+          'Relasi 4 Entitas Inti (Users, Equipments, Orders, Items)',
+        ],
+        architectureNotes:
+          'Menghubungkan USERS, EQUIPMENTS, ORDERS, dan ORDER_ITEMS dalam skema relasional sehingga setiap pengajuan sewa mengecek irisan tanggal sewa dan stok unit secara otomatis.',
+      },
+      mermaidDiagram: `erDiagram
+    USERS {
+        int id PK
+        string name
+        string email
+        string role
+        string phone
+    }
+    EQUIPMENTS {
+        int id PK
+        string name
+        string category
+        int stock_qty
+        decimal daily_rate
+        string status
+    }
+    ORDERS {
+        int id PK
+        int user_id FK
+        date start_date
+        date end_date
+        string booking_status
+        decimal total_amount
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int equipment_id FK
+        int quantity
+        decimal subtotal
+    }
+    USERS ||--o{ ORDERS : "places"
+    ORDERS ||--|{ ORDER_ITEMS : "contains"
+    EQUIPMENTS ||--o{ ORDER_ITEMS : "booked_in"`,
+    },
+  ],
+  en: [
+    {
+      id: 'boysan-multimedia',
+      title: 'Boysan Multimedia',
+      subtitle: 'Company Profile & Multimedia Portfolio Platform',
+      category: 'System & PM',
+      roles: ['Project Manager', 'System Analyst'],
+      period: 'Semester 3 Project',
+      summary:
+        'Led project planning and system architecture design for a professional event and multimedia services portfolio platform.',
+      problem:
+        'Boysan Multimedia needed a centralized digital platform to showcase its event production catalog and visual portfolio professionally to prospective clients.',
+      solution:
+        'Established team sprint timelines, managed task allocation, and engineered system workflows (flowcharts, use cases, and content database schemas) prior to implementation.',
+      deliverables: [
+        'Project Charter & Sprint Timeline',
+        'System Requirement Specification (SRS)',
+        'Use Case & Activity Diagrams',
+        'Integrated Portfolio Website',
+      ],
+      techStack: ['System Analysis', 'Project Management', 'UML / BPMN', 'Figma', 'Web Tech'],
+      workflowSteps: [
+        'Initiation & Project Charter',
+        'UML, Use Case & SRS Modeling',
+        'Sprint Allocation & Development',
+        'UAT & Platform Launch',
+      ],
+      image: '/projects/boysan.png',
+      accentColor: 'from-cyan-500 to-blue-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Served as both Project Manager and System Analyst: authored the Project Charter, coordinated sprint backlogs across the team, and designed SRS, Use Case, and Activity Diagrams before build.',
+        keyMetrics: [
+          'Structured Project Charter & Sprint Timeline',
+          'Documented SRS & UML Behavioral Models',
+          'Unified Service Catalog & Client Inquiry Flow',
+        ],
+        architectureNotes:
+          'Adopted an architecture-first workflow so event service categories, portfolio asset structures, and client inquiry validation rules were cleanly aligned prior to web development.',
+      },
+      mermaidDiagram: `flowchart LR
+    C(["Calon Klien"]) -->|"Akses Platform"| L["Landing Page & Profil"]
+    L --> P["Katalog Layanan & Portofolio"]
+    P --> F["Form Inquiry Proyek"]
+    F -->|"Validasi Brief"| V{"Brief Lengkap?"}
+    V -->|"Tidak"| F
+    V -->|"Ya"| DB[("Database Inquiry & Media")]
+    A(["Admin / PM"]) -->|"Kelola Konten"| CMS["Dashboard Portofolio"]
+    CMS <--> DB
+    DB -->|"Notifikasi Masuk"| A
+    A -->|"Follow-up & Proposal"| C`,
+    },
+    {
+      id: 'spasi-webgis',
+      title: 'SPASI (System Information Geography)',
+      subtitle: 'WebGIS Business Location Assistant for MSMEs',
+      category: 'System & PM',
+      roles: ['System Analyst', 'Quality Assurance (QA)'],
+      period: 'Academic & Analytical Project',
+      summary:
+        'A web-based Geographic Information System helping prospective MSME owners evaluate and select optimal business locations.',
+      problem:
+        'Aspiring MSME founders often struggle to identify high-potential storefronts due to limited spatial visibility into foot traffic, competitors, and accessibility.',
+      solution:
+        'Designed WebGIS spatial analysis workflows and authored comprehensive test scenarios (Test Plan & Black-Box Testing) to ensure mapping accuracy and feature reliability.',
+      deliverables: [
+        'Spatial Data Pipeline Architecture',
+        'Test Plan & Black-Box Test Case Suite',
+        'Bug Reports & WebGIS Functional Validation',
+      ],
+      techStack: ['WebGIS', 'System Analysis', 'Black-Box Testing', 'QA Documentation', 'Spatial Data'],
+      workflowSteps: [
+        'MSME Coordinate Input',
+        'WebGIS Radius & Competitor Analysis',
+        'QA & Black-Box Validation',
+        'Strategic Location Recommendation',
+      ],
+      image: '/projects/spasi.png',
+      docUrl: '/docs/spasi-report.pdf',
+      accentColor: 'from-emerald-500 to-teal-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Acted as System Analyst and Quality Assurance (QA) Lead: architected WebGIS spatial data processing logic and executed structured Test Plans, Test Cases, and Black-Box Testing.',
+        keyMetrics: [
+          'Mapped End-to-End Spatial Data Architecture',
+          'Complete Test Plan & Black-Box Test Matrix',
+          'Verified Radius Buffers & Competitor Overlays',
+        ],
+        architectureNotes:
+          'Decoupled user coordinate ingestion, geographic radius buffer computation, and competitor/crowd density overlays so each processing stage could be independently verified in QA.',
+      },
+      mermaidDiagram: `flowchart LR
+    U(["Calon Pelaku UMKM"]) --> Pin["Input Titik Koordinat Lokasi"]
+    Pin --> Radius["Analisis Radius & Zona Spasial WebGIS"]
+    Radius --> Layer["Overlay Data Keramaian, Kompetitor & Akses"]
+    Layer --> Score["Kalkulasi Skor Potensi Lokasi"]
+    Score --> QA{"Validasi QA & Black-Box Testing"}
+    QA -->|"Bug / Deviasi Peta"| Fix["Catat Bug Report & Kalibrasi Layer"]
+    Fix --> Radius
+    QA -->|"Lolos Test Case"| Out(["Rekomendasi Lokasi Strategis"])`,
+    },
+    {
+      id: 'sprd-lab',
+      title: 'SPRD.Lab',
+      subtitle: 'Creative Design & Video Editing Order Platform',
+      category: 'System & PM',
+      roles: ['System Analyst'],
+      period: 'System Design Project',
+      summary:
+        'Structured order management system design for graphic design and video editing services, streamlining client-to-creator communication.',
+      problem:
+        'Manual design and editing service orders frequently suffered from ambiguous creative briefs, untracked revision loops, and missed deadlines.',
+      solution:
+        'Analyzed business requirements and designed an end-to-end ordering workflow covering structured brief intake, revision tracking, and final deliverable handoff.',
+      deliverables: [
+        'Business Process Modeling (BPMN)',
+        'Entity Relationship Diagram (ERD)',
+        'Client Order Flow Wireframes',
+      ],
+      techStack: ['System Analysis', 'ERD & Flowchart', 'Requirement Engineering', 'UI Wireframing'],
+      workflowSteps: [
+        'Requirement & Brief Analysis',
+        'BPMN & ERD Modeling',
+        'Order & Revision Flow Wireframes',
+        'Client–Creator Spec Sign-Off',
+      ],
+      image: '/projects/sprd-lab.png',
+      docUrl: '/docs/sprd-lab-doc.pdf',
+      accentColor: 'from-purple-500 to-pink-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Led business process analysis as System Analyst: modeled end-to-end BPMN workflows, engineered relational ERD structures, and crafted order & revision tracking wireframes.',
+        keyMetrics: [
+          'End-to-End Client–Creator BPMN Blueprint',
+          'Relational ERD for Orders, Briefs & Revisions',
+          'Structured Order State & Revision Lifecycle',
+        ],
+        architectureNotes:
+          'Enforced a deterministic order state lifecycle (Pending → Draft → Revision → Approved) linking deliverable versions directly to structured revision logs.',
+      },
+      mermaidDiagram: `sequenceDiagram
+    autonumber
+    actor Klien
+    participant Portal as Portal SPRD.Lab
+    participant SA as System Queue & DB
+    participant Kreator as Tim Desain / Editor
+
+    Klien->>Portal: Isi Form Order & Creative Brief
+    Portal->>SA: Simpan Order (Pending Review)
+    SA-->>Kreator: Notifikasi Brief Baru
+    Kreator->>Portal: Upload Draft Preview v1
+    Portal-->>Klien: Notifikasi Tinjau Draft
+    alt Perlu Revisi
+        Klien->>Portal: Kirim Catatan Revisi Terstruktur
+        Portal->>SA: Update Counter & Log Revisi
+        SA-->>Kreator: Teruskan Task Revisi
+        Kreator->>Portal: Upload Final Revisi
+    else Disetujui Klien
+        Klien->>Portal: Konfirmasi Approval Final
+    end
+    Portal->>SA: Ubah Status (Completed)
+    Portal-->>Klien: Buka Akses Unduh File Final`,
+    },
+    {
+      id: 'ratu-komputer',
+      title: 'Ratu Komputer',
+      subtitle: 'Digital Storefront & Product Catalog Interface',
+      category: 'UI/UX & Design',
+      roles: ['UI/UX Designer', 'Frontend Developer'],
+      period: 'Web Development Project',
+      summary:
+        'User interface design and Laravel-based frontend implementation for local computer retail digitalization.',
+      problem:
+        'The retail store required a clean, approachable web interface that non-technical shoppers could navigate effortlessly to browse hardware and repair services.',
+      solution:
+        'Designed responsive UI/UX prototypes in Figma and translated them into modular, production-ready frontend views using Laravel Blade and CSS.',
+      deliverables: [
+        'UI/UX Design & Interactive Prototype',
+        'Responsive Frontend Views (Laravel Blade)',
+        'Product Catalog Information Architecture',
+      ],
+      techStack: ['Laravel', 'Blade Template', 'UI/UX Design', 'Figma', 'HTML/CSS'],
+      workflowSteps: [
+        'Catalog Audit & Info Architecture',
+        'UI/UX Design & Figma Prototype',
+        'Laravel Blade & Responsive CSS Build',
+        'Customer Usability Check',
+      ],
+      image: '/projects/ratu-komputer.png',
+      accentColor: 'from-amber-500 to-orange-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Owned both UI/UX Design and Frontend implementation: restructured catalog navigation, crafted responsive Figma prototypes, and built Laravel Blade views.',
+        keyMetrics: [
+          'Responsive Desktop & Mobile UI Prototype',
+          'Modular Laravel Blade Frontend Architecture',
+          'Dual-Path Navigation for Hardware & Repairs',
+        ],
+        architectureNotes:
+          'Separated information architecture into two intuitive customer journeys—hardware catalog discovery and device repair inquiries—powered by reusable Blade partials.',
+      },
+      mermaidDiagram: `flowchart TD
+    Start(["Pengunjung Website"]) --> Home["Beranda Storefront Ratu Komputer"]
+    Home --> Menu{"Pilih Layanan Utama"}
+    Menu -->|"Belanja Perangkat"| Cat["Halaman Katalog Produk"]
+    Cat --> Filter["Filter Kategori & Spesifikasi"]
+    Filter --> Detail["Detail Produk & Harga"]
+    Detail -->|"Tanya / Order"| WA["Konfirmasi via WhatsApp / Store"]
+    Menu -->|"Servis & Perbaikan"| Svc["Halaman Layanan Servis"]
+    Svc --> Info["Estimasi Jenis Kerusakan & Biaya"]
+    Info -->|"Ajukan Jadwal"| WA`,
+    },
+    {
+      id: 'hen-multimedia',
+      title: 'HenMultimedia',
+      subtitle: 'Dynamic Vendor Equipment Rental & Booking System',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer'],
+      period: 'Fullstack Web Project',
+      summary:
+        'End-to-end dynamic web application for event and multimedia equipment rental inventory and booking management.',
+      problem:
+        'Manual inventory tracking and rental booking led to scheduling conflicts and double-booked gear across overlapping event dates.',
+      solution:
+        'Engineered a fullstack web application covering frontend booking flows, relational database design, overlap validation, and vendor transaction dashboards.',
+      deliverables: [
+        'Dynamic Web Application (Frontend & Backend)',
+        'Equipment Catalog DB & Order Management',
+        'Vendor Booking Operations Dashboard',
+      ],
+      techStack: ['Fullstack Web', 'Database Design', 'CRUD System', 'PHP / JavaScript', 'Responsive UI'],
+      workflowSteps: [
+        'DB Schema & Gear Catalog Design',
+        'Dynamic Rental Booking Flow',
+        'Anti-Double Booking Date Validation',
+        'Vendor Order Management Dashboard',
+      ],
+      image: '/projects/hen-multimedia.png',
+      accentColor: 'from-rose-500 to-red-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Delivered fullstack architecture end-to-end: designed relational rental tables, implemented inventory CRUD & booking logic, date-overlap checks, and admin management dashboards.',
+        keyMetrics: [
+          'Fullstack Inventory CRUD & Booking Engine',
+          'Date-Range Anti-Double Booking Validation',
+          '4-Entity Core Schema (Users, Equipments, Orders, Items)',
+        ],
+        architectureNotes:
+          'Connected USERS, EQUIPMENTS, ORDERS, and ORDER_ITEMS with date-range availability queries (start_date to end_date) to prevent unit overbooking before confirmation.',
+      },
+      mermaidDiagram: `erDiagram
+    USERS {
+        int id PK
+        string name
+        string email
+        string role
+        string phone
+    }
+    EQUIPMENTS {
+        int id PK
+        string name
+        string category
+        int stock_qty
+        decimal daily_rate
+        string status
+    }
+    ORDERS {
+        int id PK
+        int user_id FK
+        date start_date
+        date end_date
+        string booking_status
+        decimal total_amount
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int equipment_id FK
+        int quantity
+        decimal subtotal
+    }
+    USERS ||--o{ ORDERS : "places"
+    ORDERS ||--|{ ORDER_ITEMS : "contains"
+    EQUIPMENTS ||--o{ ORDER_ITEMS : "booked_in"`,
+    },
+  ],
+};
+
+export const projectsData: Project[] = projectsByLang.id;
+
+export function getProjects(lang: Language): Project[] {
+  return projectsByLang[lang];
+}
+
+export function getProjectById(id: string, lang: Language): Project | undefined {
+  return projectsByLang[lang].find((item) => item.id === id);
+}
+
+const liveArsenalByLang: Record<Language, LiveArsenalItem[]> = {
+  id: [
+    {
+      tool: 'Resolume Arena',
+      role: 'Visual Jockey (VJ)',
+      description:
+        'Live visual mixing, projection mapping, dan sinkronisasi audio-visual real-time untuk panggung & event.',
+    },
+    {
+      tool: 'vMix Live Production',
+      role: 'Live Stream & Switcher Operator',
+      description:
+        'Multi-camera switching, routing output NDI/HDMI ke LED screen, serta manajemen live streaming RTMP.',
+    },
+    {
+      tool: 'Figma & Creative Suite',
+      role: 'UI/UX & Visual Designer',
+      description:
+        'Perancangan antarmuka web, wireframe sistem, serta aset grafis kebutuhan digital maupun panggung.',
+    },
+  ],
+  en: [
+    {
+      tool: 'Resolume Arena',
+      role: 'Visual Jockey (VJ)',
+      description:
+        'Real-time visual mixing, projection mapping, and live audio-visual synchronization for concerts and stage events.',
+    },
+    {
+      tool: 'vMix Live Production',
+      role: 'Live Stream & Switcher Operator',
+      description:
+        'Multi-camera switching, NDI/HDMI output routing to LED walls, and stable RTMP live broadcast management.',
+    },
+    {
+      tool: 'Figma & Creative Suite',
+      role: 'UI/UX & Visual Designer',
+      description:
+        'Designing responsive web interfaces, system wireframes, and graphic assets for both digital platforms and stage displays.',
+    },
+  ],
+};
+
+export const liveProductionArsenal: LiveArsenalItem[] = liveArsenalByLang.id;
+
+export function getArsenal(lang: Language): LiveArsenalItem[] {
+  return liveArsenalByLang[lang];
+}
+
+const vjShowreelByLang: Record<Language, VJShowreelItem[]> = {
+  id: [
+    {
+      title: 'Resolume Arena Live Visuals',
+      tool: 'Resolume Arena 7',
+      category: 'Live VJ & Sinkronisasi Audio-Visual',
+      specs: [
+        '1080p 60fps · DXV3',
+        'Audio-Reactive FFT & BPM Sync',
+        'MIDI / OSC Live Deck Control',
+        'Multi-Layer Blend & FX',
+      ],
+      description:
+        'Eksekusi live visual mixing secara real-time dengan sinkronisasi tempo audio, transisi layer dinamis, serta pemicuan efek panggung responsif sepanjang jalannya event.',
+      setupDetails: {
+        resolution: '1920×1080 @ 60fps (DXV3 Alpha)',
+        protocol: 'FFT Audio Input · MIDI Controller · OSC',
+        pipeline: [
+          { stage: 'Media Deck', detail: '3+ Layer Clip Bank terindeks per segmen rundown acara' },
+          { stage: 'Audio Sync', detail: 'Tap Tempo BPM & FFT envelope ke parameter opacity/scale' },
+          { stage: 'Stage FX', detail: 'Strobe, Colorize, dan Masking dinamis via MIDI fader' },
+          { stage: 'Master Output', detail: 'Direct HDMI/DisplayPort menuju LED processor utama' },
+        ],
+      },
+    },
+    {
+      title: 'vMix Multi-Cam & RTMP Routing',
+      tool: 'vMix Live Production',
+      category: 'Broadcast & Live Switching',
+      specs: [
+        'Multi-Cam NDI & HDMI',
+        'RTMP 1080p 60fps Stream',
+        'Lower Thirds & Live Overlays',
+        'Zero-Drop Output Routing',
+      ],
+      description:
+        'Pengaturan multi-camera switching, manajemen overlay grafis siaran, dan routing sinyal output NDI/HDMI secara paralel menuju LED panggung serta kanal live streaming RTMP.',
+      setupDetails: {
+        resolution: '1080p 60fps Dual-Output Program',
+        protocol: 'NDI Local Network · Capture Card HDMI · RTMP',
+        pipeline: [
+          { stage: 'Cam Inputs', detail: 'Sinkronisasi input kamera FOH/stage & sumber visual Resolume' },
+          { stage: 'Overlay Bus', detail: 'Lower thirds pembicara, bumper video, & countdown timer' },
+          { stage: 'Split Routing', detail: 'Output External ke LED panggung & Recording ISO lokal' },
+          { stage: 'RTMP Stream', detail: 'Encoding hardware NVENC stabil ke platform siaran live' },
+        ],
+      },
+    },
+    {
+      title: 'Stage LED Visual Mapping',
+      tool: 'Resolume Arena · Advanced Output',
+      category: 'Projection & Kanvas LED',
+      specs: [
+        'Custom Slice Mapping',
+        'Multi-Panel LED Matrix',
+        'Soft Edge Blending',
+        'Pixel-Accurate Stage Canvas',
+      ],
+      description:
+        'Kalibrasi kanvas visual dan pemetaan slice presisi untuk konfigurasi layar LED panggung non-standar sehingga konten visual tampil proporsional di seluruh bidang panggung.',
+      setupDetails: {
+        resolution: 'Custom Stage Canvas (Multi-Screen)',
+        protocol: 'Resolume Advanced Output · Novastar LED Processor',
+        pipeline: [
+          { stage: 'Grid Calibration', detail: 'Pemetaan rasio piksel aktual tiap kabinet LED main & wing' },
+          { stage: 'Slice Routing', detail: 'Pemisahan Input Selection per bidang layar kiri, tengah, kanan' },
+          { stage: 'Mask & Blend', detail: 'Polygon crop & soft-edge alignment untuk seamless visual' },
+          { stage: 'Test Pattern', detail: 'Validasi color bar & frame-sync sebelum pintu venue dibuka' },
+        ],
+      },
+    },
+  ],
+  en: [
+    {
+      title: 'Resolume Arena Live Visuals',
+      tool: 'Resolume Arena 7',
+      category: 'Live VJ & Audio-Visual Sync',
+      specs: [
+        '1080p 60fps · DXV3',
+        'Audio-Reactive FFT & BPM Sync',
+        'MIDI / OSC Live Deck Control',
+        'Multi-Layer Blend & FX',
+      ],
+      description:
+        'Real-time live visual mixing synchronized to music tempo, featuring dynamic layer transitions and responsive stage FX triggering throughout live shows.',
+      setupDetails: {
+        resolution: '1920×1080 @ 60fps (DXV3 Alpha)',
+        protocol: 'FFT Audio Input · MIDI Controller · OSC',
+        pipeline: [
+          { stage: 'Media Deck', detail: '3+ Clip Layer Banks indexed per live event rundown cue' },
+          { stage: 'Audio Sync', detail: 'Tap Tempo BPM & FFT audio envelopes driving opacity/scale FX' },
+          { stage: 'Stage FX', detail: 'Live strobe, colorize, and dynamic masking via MIDI faders' },
+          { stage: 'Master Output', detail: 'Direct HDMI/DisplayPort feed into primary LED processor' },
+        ],
+      },
+    },
+    {
+      title: 'vMix Multi-Cam & RTMP Routing',
+      tool: 'vMix Live Production',
+      category: 'Broadcast & Live Switching',
+      specs: [
+        'Multi-Cam NDI & HDMI',
+        'RTMP 1080p 60fps Stream',
+        'Lower Thirds & Live Overlays',
+        'Zero-Drop Output Routing',
+      ],
+      description:
+        'Multi-camera live switching, broadcast graphic overlay management, and parallel NDI/HDMI routing to stage LED walls alongside RTMP livestream encoding.',
+      setupDetails: {
+        resolution: '1080p 60fps Dual-Output Program',
+        protocol: 'NDI Local Network · HDMI Capture · RTMP',
+        pipeline: [
+          { stage: 'Cam Inputs', detail: 'Synchronized FOH/stage camera feeds & Resolume NDI input' },
+          { stage: 'Overlay Bus', detail: 'Speaker lower thirds, stinger bumpers & countdown timers' },
+          { stage: 'Split Routing', detail: 'Dedicated External Output to stage LED & local ISO recording' },
+          { stage: 'RTMP Stream', detail: 'Hardware NVENC encoding pushed steadily to streaming endpoints' },
+        ],
+      },
+    },
+    {
+      title: 'Stage LED Visual Mapping',
+      tool: 'Resolume Arena · Advanced Output',
+      category: 'Projection & LED Canvas',
+      specs: [
+        'Custom Slice Mapping',
+        'Multi-Panel LED Matrix',
+        'Soft Edge Blending',
+        'Pixel-Accurate Stage Canvas',
+      ],
+      description:
+        'Canvas calibration and pixel-accurate slice mapping for non-standard multi-panel stage LED setups so every visual stays crisp and properly proportioned.',
+      setupDetails: {
+        resolution: 'Custom Stage Canvas (Multi-Screen)',
+        protocol: 'Resolume Advanced Output · Novastar LED Processor',
+        pipeline: [
+          { stage: 'Grid Calibration', detail: 'Exact pixel aspect mapping across main & wing LED cabinets' },
+          { stage: 'Slice Routing', detail: 'Independent Input Selection per left, center, and right LED slice' },
+          { stage: 'Mask & Blend', detail: 'Polygon cropping & soft-edge blending for seamless stage output' },
+          { stage: 'Test Pattern', detail: 'Color bar & frame-sync verification prior to venue doors open' },
+        ],
+      },
+    },
+  ],
+};
+
+export const vjShowreelData: VJShowreelItem[] = vjShowreelByLang.id;
+
+export function getVjShowreel(lang: Language): VJShowreelItem[] {
+  return vjShowreelByLang[lang];
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface EngineeringDiscipline {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  artifacts: string[];
+  accent: 'cyan' | 'emerald' | 'indigo' | 'amber';
+}
+
+export interface SocialLink {
+  id: 'github' | 'linkedin' | 'instagram';
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export interface ProfileData {
+  name: string;
+  monogram: string;
+  shortTitle: string;
+  availability: string;
+  location: string;
+  email: string;
+  copyrightYear: string;
+  hero: {
+    eyebrow: string;
+    headlinePrefix: string;
+    headlineHighlight: string;
+    headlineSuffix: string;
+    subheadline: string;
+    identities: {
+      label: string;
+      detail: string;
+      tone: 'system' | 'pm' | 'visual';
+    }[];
+    primaryCta: { label: string; href: string };
+    secondaryCta: { label: string; href: string };
+    telemetryCards: {
+      code: string;
+      label: string;
+      value: string;
+    }[];
+  };
+  dualCore: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    engineeringHeader: {
+      title: string;
+      subtitle: string;
+      tag: string;
+    };
+    visualHeader: {
+      title: string;
+      subtitle: string;
+      tag: string;
+      signalTags: string[];
+    };
+    synergyNote: {
+      title: string;
+      description: string;
+      metrics: { label: string; value: string }[];
+    };
+  };
+  projectsSection: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+  };
+  contactSection: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    ctaHireLabel: string;
+  };
+  socials: SocialLink[];
+}
+
+export const navItems: NavItem[] = [
+  { label: 'About / Arsenal', href: '#arsenal' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Live Visuals', href: '#live-visuals' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const projectCategories = [
+  'All',
+  'System & PM',
+  'Web & Fullstack',
+  'UI/UX & Design',
+] as const;
+
+export type ProjectCategoryFilter = (typeof projectCategories)[number];
+
+const engineeringArsenalByLang: Record<Language, EngineeringDiscipline[]> = {
+  id: [
+    {
+      id: 'project-management',
+      title: 'Project Management',
+      badge: 'PM · Agile & Waterfall',
+      description:
+        'Menyusun Project Charter, sprint timeline, pembagian workload tim, dan menjaga milestone selesai tepat waktu.',
+      artifacts: ['Project Charter', 'Sprint Timeline', 'Task Allocation'],
+      accent: 'cyan',
+    },
+    {
+      id: 'system-analysis',
+      title: 'System Analysis',
+      badge: 'SA · Architecture & Modeling',
+      description:
+        'Menerjemahkan kebutuhan bisnis menjadi cetak biru teknis yang presisi sebelum satu baris kode pun ditulis.',
+      artifacts: ['SRS Document', 'BPMN & Flowchart', 'UML & ERD'],
+      accent: 'indigo',
+    },
+    {
+      id: 'quality-assurance',
+      title: 'Quality Assurance',
+      badge: 'QA · Verification',
+      description:
+        'Merancang skenario pengujian terstruktur untuk memvalidasi fungsionalitas sistem dan meminimalkan bug di produksi.',
+      artifacts: ['Test Plan', 'Black-Box Test Cases', 'Bug Report'],
+      accent: 'emerald',
+    },
+    {
+      id: 'fullstack-web',
+      title: 'Fullstack Web',
+      badge: 'TRPL · End-to-End Build',
+      description:
+        'Mengembangkan antarmuka responsif hingga skema database relasional dan logika backend yang siap pakai.',
+      artifacts: ['Laravel / PHP', 'Next.js & TypeScript', 'Relational DB'],
+      accent: 'amber',
+    },
+  ],
+  en: [
+    {
+      id: 'project-management',
+      title: 'Project Management',
+      badge: 'PM · Agile & Waterfall',
+      description:
+        'Authoring Project Charters, managing sprint timelines, balancing team workload, and keeping milestones on schedule.',
+      artifacts: ['Project Charter', 'Sprint Timeline', 'Task Allocation'],
+      accent: 'cyan',
+    },
+    {
+      id: 'system-analysis',
+      title: 'System Analysis',
+      badge: 'SA · Architecture & Modeling',
+      description:
+        'Translating business requirements into precise technical blueprints before writing a single line of production code.',
+      artifacts: ['SRS Document', 'BPMN & Flowchart', 'UML & ERD'],
+      accent: 'indigo',
+    },
+    {
+      id: 'quality-assurance',
+      title: 'Quality Assurance',
+      badge: 'QA · Verification',
+      description:
+        'Designing structured test suites to validate core functionality, catch regressions early, and protect release quality.',
+      artifacts: ['Test Plan', 'Black-Box Test Cases', 'Bug Report'],
+      accent: 'emerald',
+    },
+    {
+      id: 'fullstack-web',
+      title: 'Fullstack Web',
+      badge: 'TRPL · End-to-End Build',
+      description:
+        'Building responsive frontend interfaces integrated cleanly with relational database schemas and backend logic.',
+      artifacts: ['Laravel / PHP', 'Next.js & TypeScript', 'Relational DB'],
+      accent: 'amber',
+    },
+  ],
+};
+
+export const systemEngineeringArsenal: EngineeringDiscipline[] =
+  engineeringArsenalByLang.id;
+
+export function getEngineeringArsenal(lang: Language): EngineeringDiscipline[] {
+  return engineeringArsenalByLang[lang];
+}
+
+export const profileData: ProfileData = {
+  name: 'Yonanda Yuliana',
+  monogram: 'YY',
+  shortTitle: 'TRPL · PM & SA · Live Visuals',
+  availability: 'Open for Software Projects & Live Production',
+  location: 'Indonesia · Remote & On-Site Stage',
+  email: 'yonandas1@gmail.com',
+  copyrightYear: '2026',
+  hero: {
+    eyebrow: 'Software Engineering (TRPL) Student',
+    headlinePrefix: 'Merancang ',
+    headlineHighlight: 'Arsitektur Sistem',
+    headlineSuffix: ' & Mengendalikan Visual Panggung Real-Time.',
+    subheadline:
+      'Menghubungkan ketepatan rekayasa perangkat lunak—Project Management, System Analysis, QA, dan Fullstack Web—dengan dinamika Live Visuals menggunakan Resolume Arena & vMix.',
+    identities: [
+      {
+        label: 'Software Engineering (TRPL) Student',
+        detail: 'Fullstack Web & QA Discipline',
+        tone: 'system',
+      },
+      {
+        label: 'Project Manager & System Analyst',
+        detail: 'SRS · BPMN · ERD · Delivery',
+        tone: 'pm',
+      },
+      {
+        label: 'Visual Jockey & Live Production Specialist',
+        detail: 'Resolume Arena · vMix · NDI',
+        tone: 'visual',
+      },
+    ],
+    primaryCta: {
+      label: 'Lihat Studi Kasus',
+      href: '#projects',
+    },
+    secondaryCta: {
+      label: 'Explore Visual Arsenal',
+      href: '#visual-arsenal',
+    },
+    telemetryCards: [
+      { code: 'SYS-01', label: 'Engineering Core', value: 'PM · SA · QA · Fullstack' },
+      { code: 'OUT-02', label: 'Stage Routing', value: 'Resolume · vMix · NDI/HDMI' },
+      { code: 'DOC-03', label: 'Studi Kasus', value: '5 Proyek Terdokumentasi' },
+    ],
+  },
+  dualCore: {
+    eyebrow: 'Dual-Core Expertise',
+    title: 'Dua Dunia dalam Satu Alur Eksekusi',
+    subtitle:
+      'Disiplin analitis rekayasa sistem berpadu dengan kelincahan produksi visual panggung—terstruktur saat merancang, responsif saat eksekusi live.',
+    engineeringHeader: {
+      title: 'System & Software Engineering',
+      subtitle: 'Fondasi arsitektur, perencanaan tim, validasi QA, dan implementasi web.',
+      tag: 'CORE 01 // ARCHITECTURE',
+    },
+    visualHeader: {
+      title: 'Visual & Live Production',
+      subtitle: 'Kontrol panggung real-time, routing siaran multi-kamera, dan desain UI/UX.',
+      tag: 'CORE 02 // LIVE STAGE',
+      signalTags: ['DMX / Audio Sync', 'NDI / HDMI Matrix', 'RTMP Broadcast', 'Figma Systems'],
+    },
+    synergyNote: {
+      title: 'Mengapa Sistem & Live Production Saling Menguatkan?',
+      description:
+        'Mengoperasikan Resolume dan vMix di acara live menuntut ketenangan berpikir sistematis di bawah tekanan real-time—persis seperti mengelola sprint proyek, merancang alur data tanpa celah, dan melakukan QA sebelum go-live.',
+      metrics: [
+        { label: 'Workflow Discipline', value: 'SRS -> Build -> QA' },
+        { label: 'Live Cue Precision', value: 'Zero-Drop Routing' },
+      ],
+    },
+  },
+  projectsSection: {
+    eyebrow: 'Featured Case Studies',
+    title: 'Proyek Pilihan & Studi Kasus',
+    subtitle:
+      'Klik kartu mana saja untuk meninjau Problem, Solution, Deliverables, dan Tech Stack secara lengkap.',
+  },
+  contactSection: {
+    eyebrow: 'Mari Berkolaborasi',
+    title: 'Siap Membangun Sistem Terstruktur atau Mengawal Produksi Visual Anda.',
+    subtitle:
+      'Terbuka untuk kolaborasi proyek web & analisis sistem, magang TRPL, maupun kebutuhan operator Resolume Arena & vMix untuk event.',
+    ctaHireLabel: 'Hire / Collaborate',
+  },
+  socials: [
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      handle: 'in/yonanda-yuliana-48a368357',
+      href: 'https://www.linkedin.com/in/yonanda-yuliana-48a368357/',
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      handle: '@yonandaganteng',
+      href: 'https://github.com/yonandaganteng',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@yonanda_yuliana',
+      href: 'https://instagram.com/yonanda_yuliana',
+    },
+  ],
+};
