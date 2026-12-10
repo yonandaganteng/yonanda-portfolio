@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileData } from "@/data/projects";
+import { PixelAvatar } from "./PixelAvatar";
 import { useStageTheme } from "./StageThemeProvider";
 
 const containerVariants = {
@@ -102,103 +103,119 @@ export function HeroSection() {
         animate="visible"
         className="relative mx-auto max-w-6xl px-4 sm:px-6"
       >
-        {/* Top Status & Persona Eyebrow */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap items-center gap-3"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-neutral-200 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span
-                className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${tokens.swatchDot}`}
-              />
-              <span
-                className={`relative inline-flex h-2 w-2 rounded-full transition-colors duration-300 ${tokens.swatchDot}`}
-              />
-            </span>
-            {hero.availability}
-          </span>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors duration-500 ${tokens.eyebrowBadge}`}
-          >
-            <Sparkles className="h-3 w-3" />
-            {hero.eyebrow}
-          </span>
-          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-            <span className={`h-1.5 w-1.5 rounded-full ${tokens.swatchDot}`} />
-            {hero.stageBadgePrefix}: {preset.name}
-          </span>
-        </motion.div>
-
-        {/* Main Display Headline */}
-        <motion.div variants={itemVariants} className="mt-7 max-w-4xl">
-          <h1 className="text-4xl font-semibold tracking-tight text-neutral-100 sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-            {hero.headlinePrefix}
-            <span
-              className={`bg-gradient-to-r bg-clip-text text-transparent transition-all duration-700 ${tokens.headlineGradient}`}
+        {/* Top 2-Column Hero Grid */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column (lg:col-span-7): Status, Headline, Roles, CTAs */}
+          <div className="lg:col-span-7">
+            {/* Top Status & Persona Eyebrow */}
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-2.5"
             >
-              {hero.headlineHighlight}
-            </span>
-            {hero.headlineSuffix}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
-            {hero.subheadline}
-          </p>
-        </motion.div>
-
-        {/* Triple Role Identity Strip */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3"
-        >
-          {hero.identities.map((identity) => {
-            const style = toneStyles[identity.tone];
-            const Icon = style.Icon;
-            return (
-              <div
-                key={identity.tone}
-                className={`group flex items-start gap-3.5 rounded-2xl border bg-neutral-900/55 p-4 backdrop-blur-md transition-colors ${style.border}`}
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-neutral-200 backdrop-blur-md">
+                <span className="relative flex h-2 w-2">
+                  <span
+                    className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${tokens.swatchDot}`}
+                  />
+                  <span
+                    className={`relative inline-flex h-2 w-2 rounded-full transition-colors duration-300 ${tokens.swatchDot}`}
+                  />
+                </span>
+                {hero.availability}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors duration-500 ${tokens.eyebrowBadge}`}
               >
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${style.iconBg}`}
-                >
-                  <Icon className="h-4.5 w-4.5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-neutral-100 leading-snug">
-                    {identity.label}
-                  </p>
-                  <p className="mt-1 font-mono text-xs text-neutral-400 truncate">
-                    {identity.detail}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
+                <Sparkles className="h-3 w-3" />
+                {hero.eyebrow}
+              </span>
+              <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-neutral-900/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${tokens.swatchDot}`}
+                />
+                {hero.stageBadgePrefix}: {preset.name}
+              </span>
+            </motion.div>
 
-        {/* Primary & Secondary CTAs */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
-        >
-          <a
-            href={profileData.hero.primaryCta.href}
-            className={`group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.primaryButton}`}
+            {/* Main Display Headline */}
+            <motion.div variants={itemVariants} className="mt-6">
+              <h1 className="text-3xl font-semibold tracking-tight text-neutral-100 sm:text-5xl lg:text-[2.95rem] xl:text-[3.35rem] lg:leading-[1.08]">
+                {hero.headlinePrefix}
+                <span
+                  className={`bg-gradient-to-r bg-clip-text text-transparent transition-all duration-700 ${tokens.headlineGradient}`}
+                >
+                  {hero.headlineHighlight}
+                </span>
+                {hero.headlineSuffix}
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+                {hero.subheadline}
+              </p>
+            </motion.div>
+
+            {/* Triple Role Identity Strip */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3"
+            >
+              {hero.identities.map((identity) => {
+                const style = toneStyles[identity.tone];
+                const Icon = style.Icon;
+                return (
+                  <div
+                    key={identity.tone}
+                    className={`group flex items-start gap-3 rounded-2xl border bg-neutral-900/55 p-3.5 backdrop-blur-md transition-colors ${style.border}`}
+                  >
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${style.iconBg}`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-[13px] font-medium text-neutral-100 leading-snug">
+                        {identity.label}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-neutral-400 truncate">
+                        {identity.detail}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </motion.div>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+            >
+              <a
+                href={profileData.hero.primaryCta.href}
+                className={`group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.primaryButton}`}
+              >
+                <span>{hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href={profileData.hero.secondaryCta.href}
+                className={`group inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-neutral-100 backdrop-blur-md transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.secondaryButton}`}
+              >
+                <SlidersHorizontal
+                  className={`h-4 w-4 transition-all group-hover:scale-110 ${tokens.secondaryIcon}`}
+                />
+                <span>{hero.secondaryCta}</span>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right Column (lg:col-span-5): Centered PixelAvatar Stage */}
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center justify-center lg:col-span-5"
           >
-            <span>{hero.primaryCta}</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href={profileData.hero.secondaryCta.href}
-            className={`group inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-neutral-100 backdrop-blur-md transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.secondaryButton}`}
-          >
-            <SlidersHorizontal
-              className={`h-4 w-4 transition-all group-hover:scale-110 ${tokens.secondaryIcon}`}
-            />
-            <span>{hero.secondaryCta}</span>
-          </a>
-        </motion.div>
+            <PixelAvatar />
+          </motion.div>
+        </div>
 
         {/* Architectural / Stage Telemetry Bar */}
         <motion.div
