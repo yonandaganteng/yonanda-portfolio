@@ -18,7 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import type { Project } from "@/data/projects";
+import { getProjectById, type Project } from "@/data/projects";
 import { BrowserWireframeMockup } from "./BrowserWireframeMockup";
 import { InteractiveWorkflowDiagram } from "./InteractiveWorkflowDiagram";
 
@@ -47,7 +47,7 @@ function isAvailableUrl(url?: string): url is string {
 }
 
 function ProjectModalContent({
-  project,
+  project: rawProject,
   availableImages,
   onClose,
   onPrev,
@@ -56,7 +56,8 @@ function ProjectModalContent({
   totalCount,
 }: ProjectModalContentProps) {
   const [imageError, setImageError] = useState(false);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const project = getProjectById(rawProject.id, lang) ?? rawProject;
 
   const hasValidDoc = isAvailableUrl(project.docUrl);
   const hasValidDemo = isAvailableUrl(project.demoUrl);

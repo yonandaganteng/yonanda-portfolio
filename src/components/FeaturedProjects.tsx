@@ -243,7 +243,8 @@ function CaseStudyCard({
     >
       {/* Top Accent Strip */}
       <div
-        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${project.accentColor} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${project.accentColor} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
       />
 
       {/* Cursor spotlight fill, 1px glowing border mask, and progressive sweep */}
@@ -255,7 +256,15 @@ function CaseStudyCard({
         activeGroupClass="group-hover"
       />
 
-      <div className="relative">
+      {/* Full-card accessible interactive trigger above decorative layers */}
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-label={`${project.title} — ${viewCaseStudyLabel}`}
+        className="absolute inset-0 z-20 cursor-pointer rounded-[inherit] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400"
+      />
+
+      <div className="pointer-events-none relative z-10">
         {/* Project Preview Image or Abstract Accent UI Mockup */}
         <ProjectCardPreview
           project={project}
@@ -275,15 +284,9 @@ function CaseStudyCard({
           </span>
         </div>
 
-        {/* Title (Interactive Trigger covering card via ::after) + Magnetic Text Shift */}
+        {/* Title + Magnetic Text Shift */}
         <h3 className="mt-4 text-xl font-semibold tracking-tight text-neutral-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-white">
-          <button
-            type="button"
-            onClick={onSelect}
-            className="text-left focus:outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
-          >
-            {project.title}
-          </button>
+          {project.title}
         </h3>
         <p className="mt-1 text-sm font-medium text-neutral-400 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
           {project.subtitle}
@@ -308,7 +311,7 @@ function CaseStudyCard({
       </div>
 
       {/* Bottom Tech Stack & Magnetic Hover CTA Hint */}
-      <div className="relative mt-6 pt-5 border-t border-white/[0.08] flex flex-col gap-4">
+      <div className="pointer-events-none relative z-10 mt-6 pt-5 border-t border-white/[0.08] flex flex-col gap-4">
         <div className="flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 4).map((tech) => (
             <span
