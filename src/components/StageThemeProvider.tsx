@@ -19,6 +19,8 @@ export interface StageThemeTokens {
   glowSecondary: string;
   glowAmbient: string;
   headlineGradient: string;
+  editorialGradient: string;
+  editorialGlowFilter: string;
   eyebrowBadge: string;
   primaryButton: string;
   secondaryButton: string;
@@ -29,6 +31,12 @@ export interface StageThemeTokens {
   swatchPulse: string;
   accentBorder: string;
   accentText: string;
+  groupHoverAccentText: string;
+  groupHoverAccentBorder: string;
+  spotlightRgba: string;
+  borderSpotlightRgba: string;
+  borderSweepClass: string;
+  marqueeDotClass: string;
 }
 
 const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
@@ -37,6 +45,9 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     glowSecondary: "bg-indigo-500/18",
     glowAmbient: "bg-sky-500/12",
     headlineGradient: "from-cyan-300 via-white to-sky-300",
+    editorialGradient: "from-cyan-200 via-cyan-300 to-sky-400",
+    editorialGlowFilter:
+      "drop-shadow(0 0 18px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 42px rgba(56, 189, 248, 0.22))",
     eyebrowBadge: "border-cyan-500/25 bg-cyan-500/10 text-cyan-300",
     primaryButton:
       "bg-cyan-300 text-neutral-950 hover:bg-cyan-200 hover:shadow-[0_0_32px_rgba(34,211,238,0.42)] focus-visible:ring-cyan-400",
@@ -50,12 +61,21 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     swatchPulse: "bg-cyan-400/40",
     accentBorder: "border-cyan-400/35",
     accentText: "text-cyan-300",
+    groupHoverAccentText: "group-hover:text-cyan-300",
+    groupHoverAccentBorder: "group-hover:border-cyan-400/50",
+    spotlightRgba: "rgba(34, 211, 238, 0.14)",
+    borderSpotlightRgba: "rgba(34, 211, 238, 0.65)",
+    borderSweepClass: "from-transparent via-cyan-300 to-cyan-500/70",
+    marqueeDotClass: "bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.85)]",
   },
   "resolume-magenta": {
     glowPrimary: "bg-fuchsia-500/22",
     glowSecondary: "bg-purple-600/20",
     glowAmbient: "bg-pink-500/14",
     headlineGradient: "from-fuchsia-300 via-white to-pink-400",
+    editorialGradient: "from-fuchsia-200 via-fuchsia-300 to-pink-400",
+    editorialGlowFilter:
+      "drop-shadow(0 0 18px rgba(232, 121, 249, 0.5)) drop-shadow(0 0 42px rgba(244, 114, 182, 0.24))",
     eyebrowBadge: "border-fuchsia-500/25 bg-fuchsia-500/10 text-fuchsia-300",
     primaryButton:
       "bg-fuchsia-300 text-neutral-950 hover:bg-fuchsia-200 hover:shadow-[0_0_34px_rgba(232,121,249,0.45)] focus-visible:ring-fuchsia-400",
@@ -69,12 +89,21 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     swatchPulse: "bg-fuchsia-400/40",
     accentBorder: "border-fuchsia-400/35",
     accentText: "text-fuchsia-300",
+    groupHoverAccentText: "group-hover:text-fuchsia-300",
+    groupHoverAccentBorder: "group-hover:border-fuchsia-400/50",
+    spotlightRgba: "rgba(232, 121, 249, 0.15)",
+    borderSpotlightRgba: "rgba(232, 121, 249, 0.65)",
+    borderSweepClass: "from-transparent via-fuchsia-300 to-pink-500/70",
+    marqueeDotClass: "bg-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.85)]",
   },
   "matrix-emerald": {
     glowPrimary: "bg-emerald-500/20",
     glowSecondary: "bg-teal-500/18",
     glowAmbient: "bg-cyan-500/10",
     headlineGradient: "from-emerald-300 via-white to-teal-300",
+    editorialGradient: "from-emerald-200 via-emerald-300 to-teal-300",
+    editorialGlowFilter:
+      "drop-shadow(0 0 18px rgba(52, 211, 153, 0.45)) drop-shadow(0 0 42px rgba(45, 212, 191, 0.22))",
     eyebrowBadge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
     primaryButton:
       "bg-emerald-300 text-neutral-950 hover:bg-emerald-200 hover:shadow-[0_0_32px_rgba(52,211,153,0.42)] focus-visible:ring-emerald-400",
@@ -88,6 +117,12 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     swatchPulse: "bg-emerald-400/40",
     accentBorder: "border-emerald-400/35",
     accentText: "text-emerald-300",
+    groupHoverAccentText: "group-hover:text-emerald-300",
+    groupHoverAccentBorder: "group-hover:border-emerald-400/50",
+    spotlightRgba: "rgba(52, 211, 153, 0.14)",
+    borderSpotlightRgba: "rgba(52, 211, 153, 0.65)",
+    borderSweepClass: "from-transparent via-emerald-300 to-teal-400/70",
+    marqueeDotClass: "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]",
   },
 };
 

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getVjShowreel } from "@/data/projects";
+import { EditorialTitle } from "./MaskedTextReveal";
 import { useStageTheme } from "./StageThemeProvider";
 
 const EQ_BAR_HEIGHTS = [42, 78, 56, 92, 68, 86, 48, 76, 95, 60, 84, 52];
@@ -253,10 +254,14 @@ export function LiveVisualSection() {
             <p
               className={`font-mono text-xs uppercase tracking-[0.2em] ${tokens.accentText}`}
             >
-              {t.liveVisuals.eyebrow}
+              03 // {t.liveVisuals.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl">
-              {t.liveVisuals.title}
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tighter text-neutral-100 sm:text-4xl lg:text-[2.6rem] leading-[1.08]">
+              <EditorialTitle
+                key={`live-title-${lang}`}
+                text={t.liveVisuals.title}
+                accent={t.liveVisuals.titleAccent}
+              />
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-neutral-400">
               {t.liveVisuals.subtitle}
@@ -507,14 +512,14 @@ export function LiveVisualSection() {
                           ))}
                         </div>
                         <span
-                          className={`inline-flex items-center gap-1 font-mono text-[11px] ${
+                          className={`inline-flex items-center gap-1 font-mono text-[11px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 ${
                             isActive
                               ? tokens.accentText
                               : "text-neutral-400 group-hover:text-neutral-200"
                           }`}
                         >
                           <span>{t.liveVisuals.setupTag}</span>
-                          <ArrowRight className="h-3 w-3" />
+                          <ArrowRight className="h-3 w-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45" />
                         </span>
                       </div>
                     </div>

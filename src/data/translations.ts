@@ -40,6 +40,7 @@ export interface TranslationDictionary {
   dualCore: {
     eyebrow: string;
     title: string;
+    titleAccent: string;
     subtitle: string;
     engineeringHeader: {
       title: string;
@@ -62,6 +63,7 @@ export interface TranslationDictionary {
   projects: {
     eyebrow: string;
     title: string;
+    titleAccent: string;
     subtitle: string;
     filterAriaLabel: string;
     allTabLabel: string;
@@ -92,6 +94,7 @@ export interface TranslationDictionary {
   liveVisuals: {
     eyebrow: string;
     title: string;
+    titleAccent: string;
     subtitle: string;
     liveBadge: string;
     consoleTitle: string;
@@ -169,6 +172,7 @@ export interface TranslationDictionary {
   footer: {
     eyebrow: string;
     title: string;
+    titleAccent: string;
     subtitle: string;
     location: string;
     copyEmailAria: string;
@@ -239,6 +243,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     dualCore: {
       eyebrow: "Keahlian Dual-Core",
       title: "Dua Dunia dalam Satu Alur Eksekusi",
+      titleAccent: "Alur Eksekusi",
       subtitle:
         "Disiplin analitis rekayasa sistem berpadu dengan kelincahan produksi visual panggung—terstruktur saat merancang, responsif saat eksekusi live.",
       engineeringHeader: {
@@ -266,6 +271,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     projects: {
       eyebrow: "Studi Kasus Pilihan",
       title: "Proyek Pilihan & Studi Kasus",
+      titleAccent: "Studi Kasus",
       subtitle:
         "Klik kartu mana saja untuk meninjau Masalah, Solusi, Deliverables, dan Tech Stack secara lengkap.",
       filterAriaLabel: "Filter kategori proyek",
@@ -297,6 +303,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     liveVisuals: {
       eyebrow: "Konsol Produksi Live & VJ",
       title: "Live Visuals & vMix Switcher Showcase",
+      titleAccent: "vMix Switcher",
       subtitle:
         "Pilih deck di sebelah kanan untuk berpindah channel siaran dan meninjau detail setup Resolume Arena, routing NDI/HDMI, serta konfigurasi panggung secara interaktif.",
       liveBadge: "LIVE / ON AIR",
@@ -376,6 +383,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer: {
       eyebrow: "Mari Berkolaborasi",
       title: "Siap Membangun Sistem Terstruktur atau Mengawal Produksi Visual Anda.",
+      titleAccent: "Produksi Visual",
       subtitle:
         "Terbuka untuk kolaborasi proyek web & analisis sistem, magang TRPL, maupun kebutuhan operator Resolume Arena & vMix untuk event.",
       location: "Indonesia · Remote & On-Site Stage",
@@ -445,6 +453,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     dualCore: {
       eyebrow: "Dual-Core Expertise",
       title: "Two Worlds in One Execution Pipeline",
+      titleAccent: "Execution Pipeline",
       subtitle:
         "Analytical systems engineering meets live stage visual agility—structured during architecture, responsive under live show pressure.",
       engineeringHeader: {
@@ -472,6 +481,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     projects: {
       eyebrow: "Featured Case Studies",
       title: "Selected Projects & Case Studies",
+      titleAccent: "Case Studies",
       subtitle:
         "Click any project card to explore the Problem, Solution, Deliverables, and Tech Stack in detail.",
       filterAriaLabel: "Filter projects by category",
@@ -503,6 +513,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     liveVisuals: {
       eyebrow: "Live Production & VJ Console",
       title: "Live Visuals & vMix Switcher Showcase",
+      titleAccent: "vMix Switcher",
       subtitle:
         "Select a deck on the right to switch broadcast buses and inspect Resolume Arena setups, NDI/HDMI routing, and stage LED configurations interactively.",
       liveBadge: "LIVE / ON AIR",
@@ -582,6 +593,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     footer: {
       eyebrow: "Let's Collaborate",
       title: "Ready to Engineer Structured Systems or Direct Your Live Visual Production.",
+      titleAccent: "Live Visual Production",
       subtitle:
         "Open to web engineering & system analysis collaborations, TRPL internships, as well as Resolume Arena & vMix operation for live events.",
       location: "Indonesia · Remote & On-Site Stage",

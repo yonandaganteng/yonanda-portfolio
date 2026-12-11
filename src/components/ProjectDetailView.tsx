@@ -21,7 +21,9 @@ import { getProjects, profileData } from "@/data/projects";
 import { BrowserWireframeMockup } from "./BrowserWireframeMockup";
 import { DocActionButtons } from "./DocActionButtons";
 import { InteractiveWorkflowDiagram } from "./InteractiveWorkflowDiagram";
+import { MaskedTextReveal } from "./MaskedTextReveal";
 import { MermaidRenderer } from "./MermaidRenderer";
+import { SpotlightCard } from "./SpotlightCard";
 
 interface ProjectDetailViewProps {
   projectId: string;
@@ -175,8 +177,10 @@ export function ProjectDetailView({
             </span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl lg:text-5xl">
-            {project.title}
+          <h1 className="mt-5 font-display text-3xl font-bold tracking-tighter text-neutral-100 sm:text-4xl lg:text-5xl leading-[1.06]">
+            <MaskedTextReveal trigger="mount" delay={0.04}>
+              {project.title}
+            </MaskedTextReveal>
           </h1>
           <p className="mt-2.5 text-base sm:text-lg text-neutral-400">
             {project.subtitle}
@@ -339,8 +343,8 @@ export function ProjectDetailView({
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-400">
                 {docPage.section03Eyebrow}
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-100">
-                {docPage.artifactsHeading}
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tighter text-neutral-100">
+                <MaskedTextReveal>{docPage.artifactsHeading}</MaskedTextReveal>
               </h2>
               <p className="mt-1.5 text-sm text-neutral-400">
                 {docPage.artifactsSubtitle}
@@ -397,11 +401,13 @@ export function ProjectDetailView({
             {artifactSlots.map((slot) => {
               const Icon = slot.Icon;
               return (
-                <div
+                <SpotlightCard
                   key={slot.code}
-                  className="flex flex-col justify-between rounded-2xl border border-white/10 bg-neutral-900/50 p-5"
+                  spotlightSize={280}
+                  progressiveBorder
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/50 p-5"
                 >
-                  <div>
+                  <div className="relative">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border ${slot.accentClass}`}
@@ -422,7 +428,7 @@ export function ProjectDetailView({
                   </div>
 
                   {/* Mini Blueprint Preview Frame */}
-                  <div className="mt-4 rounded-xl border border-dashed border-white/15 bg-neutral-950/75 p-3">
+                  <div className="relative mt-4 rounded-xl border border-dashed border-white/15 bg-neutral-950/75 p-3">
                     <p className="font-mono text-[9px] uppercase tracking-wider text-neutral-500">
                       {docPage.diagramSnapshotLabel}
                     </p>
@@ -438,7 +444,7 @@ export function ProjectDetailView({
                       ))}
                     </ul>
                   </div>
-                </div>
+                </SpotlightCard>
               );
             })}
           </div>

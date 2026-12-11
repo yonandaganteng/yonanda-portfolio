@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileData } from "@/data/projects";
+import { EditorialAccent, MaskedTextReveal } from "./MaskedTextReveal";
 import { PixelAvatar } from "./PixelAvatar";
 import { useStageTheme } from "./StageThemeProvider";
 
@@ -56,7 +57,7 @@ const toneStyles = {
 };
 
 export function HeroSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { preset, tokens } = useStageTheme();
   const { hero } = t;
 
@@ -138,20 +139,30 @@ export function HeroSection() {
             </motion.div>
 
             {/* Main Display Headline */}
-            <motion.div variants={itemVariants} className="mt-6">
-              <h1 className="text-3xl font-semibold tracking-tight text-neutral-100 sm:text-5xl lg:text-[2.95rem] xl:text-[3.35rem] lg:leading-[1.08]">
-                {hero.headlinePrefix}
-                <span
-                  className={`bg-gradient-to-r bg-clip-text text-transparent transition-all duration-700 ${tokens.headlineGradient}`}
-                >
-                  {hero.headlineHighlight}
-                </span>
-                {hero.headlineSuffix}
+            <div className="mt-6">
+              <h1
+                key={lang}
+                className="font-display text-[2.15rem] font-bold tracking-tighter text-neutral-100 sm:text-5xl lg:text-[2.8rem] xl:text-[3.2rem] leading-[1.06]"
+              >
+                <MaskedTextReveal trigger="mount" delay={0.04}>
+                  {hero.headlinePrefix.trim()}
+                </MaskedTextReveal>
+                <MaskedTextReveal trigger="mount" delay={0.13}>
+                  <EditorialAccent className="text-[1.16em] leading-[0.98]">
+                    {hero.headlineHighlight}
+                  </EditorialAccent>
+                </MaskedTextReveal>
+                <MaskedTextReveal trigger="mount" delay={0.22}>
+                  {hero.headlineSuffix.trim()}
+                </MaskedTextReveal>
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+              <motion.p
+                variants={itemVariants}
+                className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg"
+              >
                 {hero.subheadline}
-              </p>
-            </motion.div>
+              </motion.p>
+            </div>
 
             {/* Triple Role Identity Strip */}
             <motion.div

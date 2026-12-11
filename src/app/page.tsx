@@ -4,6 +4,7 @@ import { DualCoreExpertise } from "@/components/DualCoreExpertise";
 import { FeaturedProjects } from "@/components/FeaturedProjects";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { KineticMarquee } from "@/components/KineticMarquee";
 import { LiveVisualSection } from "@/components/LiveVisualSection";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
@@ -35,6 +36,7 @@ export default function Home() {
         <Navbar />
         <main className="flex-1">
           <HeroSection />
+          <KineticMarquee />
           <DualCoreExpertise />
           <FeaturedProjects availableImages={availableImages} />
           <LiveVisualSection />

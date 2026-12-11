@@ -1,8 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, FolderKanban } from "lucide-react";
+import { useMemo, useState, type MouseEvent, type Ref } from "react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
+import { ArrowRight, FolderKanban } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   getProjects,
@@ -10,7 +16,10 @@ import {
   type Project,
   type ProjectCategoryFilter,
 } from "@/data/projects";
+import { EditorialTitle } from "./MaskedTextReveal";
 import { ProjectModal } from "./ProjectModal";
+import { SpotlightLayers, useCursorSpotlight } from "./SpotlightCard";
+import { useStageTheme } from "./StageThemeProvider";
 
 function getCardSpanClass(index: number, total: number): string {
   if (total === 1) {
@@ -115,12 +124,223 @@ function ProjectCardPreview({
   );
 }
 
+function getProjectSpotlight(accentColor: string): {
+  spotlight: string;
+  border: string;
+} {
+  if (accentColor.includes("emerald")) {
+    return {
+      spotlight: "rgba(52, 211, 153, 0.14)",
+      border: "rgba(52, 211, 153, 0.65)",
+    };
+  }
+  if (accentColor.includes("purple") || accentColor.includes("pink")) {
+    return {
+      spotlight: "rgba(217, 70, 239, 0.14)",
+      border: "rgba(217, 70, 239, 0.65)",
+    };
+  }
+  if (accentColor.includes("amber") || accentColor.includes("orange")) {
+    return {
+      spotlight: "rgba(251, 191, 36, 0.14)",
+      border: "rgba(251, 191, 36, 0.65)",
+    };
+  }
+  if (accentColor.includes("rose") || accentColor.includes("red")) {
+    return {
+      spotlight: "rgba(244, 63, 94, 0.14)",
+      border: "rgba(244, 63, 94, 0.65)",
+    };
+  }
+  return {
+    spotlight: "rgba(34, 211, 238, 0.14)",
+    border: "rgba(34, 211, 238, 0.65)",
+  };
+}
+
+interface CaseStudyCardProps {
+  ref?: Ref<HTMLElement>;
+  project: Project;
+  index: number;
+  spanClass: string;
+  hasPhysicalImage: boolean;
+  uiMockupLabel: string;
+  viewCaseStudyLabel: string;
+  onSelect: () => void;
+  onImageError: () => void;
+}
+
+function CaseStudyCard({
+  ref,
+  project,
+  index,
+  spanClass,
+  hasPhysicalImage,
+  uiMockupLabel,
+  viewCaseStudyLabel,
+  onSelect,
+  onImageError,
+}: CaseStudyCardProps) {
+  const { tokens } = useStageTheme();
+  const { spotlight, border } = getProjectSpotlight(project.accentColor);
+  const { fillBackground, borderBackground, trackPointer } =
+    useCursorSpotlight({
+      spotlightSize: 460,
+      spotlightRgba: spotlight,
+      borderSpotlightRgba: border,
+    });
+
+  // Subtle magnetic vector for the CTA pill/arrow & card hover feedback
+  const rawMagneticX = useMotionValue(0);
+  const rawMagneticY = useMotionValue(0);
+  const magneticX = useSpring(rawMagneticX, {
+    stiffness: 260,
+    damping: 22,
+    mass: 0.45,
+  });
+  const magneticY = useSpring(rawMagneticY, {
+    stiffness: 260,
+    damping: 22,
+    mass: 0.45,
+  });
+
+  const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const { relX, relY, width, height } = trackPointer(event);
+    const normX = (relX / width - 0.5) * 2;
+    const normY = (relY / height - 0.5) * 2;
+    rawMagneticX.set(normX * 5);
+    rawMagneticY.set(normY * 4);
+  };
+
+  const handleMouseLeave = () => {
+    rawMagneticX.set(0);
+    rawMagneticY.set(0);
+  };
+
+  return (
+    <motion.article
+      ref={ref}
+      layout
+      initial={{ opacity: 0, scale: 0.96, y: 14 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.94, y: -10 }}
+      transition={{
+        duration: 0.34,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/50 p-6 sm:p-7 backdrop-blur-md transition-colors duration-300 hover:border-white/20 hover:bg-neutral-900/80 ${spanClass}`}
+    >
+      {/* Top Accent Strip */}
+      <div
+        className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${project.accentColor} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
+      />
+
+      {/* Cursor spotlight fill, 1px glowing border mask, and progressive sweep */}
+      <SpotlightLayers
+        fillBackground={fillBackground}
+        borderBackground={borderBackground}
+        progressiveBorder
+        borderSweepClass={project.accentColor}
+        activeGroupClass="group-hover"
+      />
+
+      <div className="relative">
+        {/* Project Preview Image or Abstract Accent UI Mockup */}
+        <ProjectCardPreview
+          project={project}
+          hasImage={hasPhysicalImage}
+          uiMockupLabel={uiMockupLabel}
+          onImageError={onImageError}
+        />
+
+        {/* Meta Row with JetBrains Mono Index */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-neutral-300">
+            <FolderKanban className="h-3 w-3 text-neutral-400" />
+            {project.category}
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-neutral-500">
+            0{index + 1} · {project.period}
+          </span>
+        </div>
+
+        {/* Title (Interactive Trigger covering card via ::after) + Magnetic Text Shift */}
+        <h3 className="mt-4 text-xl font-semibold tracking-tight text-neutral-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:text-white">
+          <button
+            type="button"
+            onClick={onSelect}
+            className="text-left focus:outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
+          >
+            {project.title}
+          </button>
+        </h3>
+        <p className="mt-1 text-sm font-medium text-neutral-400 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+          {project.subtitle}
+        </p>
+
+        {/* Roles */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.roles.map((role) => (
+            <span
+              key={role}
+              className="rounded-lg border border-white/10 bg-neutral-950/80 px-2.5 py-1 font-mono text-[11px] text-neutral-200"
+            >
+              {role}
+            </span>
+          ))}
+        </div>
+
+        {/* Summary */}
+        <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+          {project.summary}
+        </p>
+      </div>
+
+      {/* Bottom Tech Stack & Magnetic Hover CTA Hint */}
+      <div className="relative mt-6 pt-5 border-t border-white/[0.08] flex flex-col gap-4">
+        <div className="flex flex-wrap gap-1.5">
+          {project.techStack.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-neutral-300"
+            >
+              {tech}
+            </span>
+          ))}
+          {project.techStack.length > 4 && (
+            <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-neutral-400">
+              +{project.techStack.length - 4}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between text-xs font-medium text-neutral-300 transition-colors duration-300">
+          <span
+            className={`transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 ${tokens.groupHoverAccentText}`}
+          >
+            {viewCaseStudyLabel}
+          </span>
+          <motion.span
+            style={{ x: magneticX, y: magneticY }}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] transition-colors duration-300 group-hover:bg-white/10 ${tokens.groupHoverAccentBorder} ${tokens.groupHoverAccentText}`}
+          >
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45" />
+          </motion.span>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export function FeaturedProjects({
   availableImages,
 }: {
   availableImages?: Record<string, boolean>;
 }) {
   const { lang, t } = useLanguage();
+  const { tokens } = useStageTheme();
   const [activeCategory, setActiveCategory] =
     useState<ProjectCategoryFilter>("All");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -186,11 +406,17 @@ export function FeaturedProjects({
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-xl"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
-              {t.projects.eyebrow}
+            <p
+              className={`font-mono text-xs uppercase tracking-[0.2em] ${tokens.accentText}`}
+            >
+              02 // {t.projects.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl">
-              {t.projects.title}
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tighter text-neutral-100 sm:text-4xl lg:text-[2.6rem] leading-[1.08]">
+              <EditorialTitle
+                key={`projects-title-${lang}`}
+                text={t.projects.title}
+                accent={t.projects.titleAccent}
+              />
             </h2>
             <p className="mt-3.5 text-base leading-relaxed text-neutral-400">
               {t.projects.subtitle}
@@ -266,110 +492,22 @@ export function FeaturedProjects({
                 !failedImages[project.id];
 
               return (
-                <motion.article
+                <CaseStudyCard
                   key={project.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96, y: 14 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.94, y: -10 }}
-                  transition={{
-                    duration: 0.32,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-neutral-900/50 p-6 sm:p-7 backdrop-blur-md transition-colors hover:border-white/20 hover:bg-neutral-900/75 ${spanClass}`}
-                >
-                  {/* Top Accent Strip */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${project.accentColor} opacity-80 transition-opacity group-hover:opacity-100`}
-                  />
-
-                  {/* Subtle Hover Glow */}
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gradient-to-br ${project.accentColor} opacity-0 blur-[75px] transition-opacity duration-300 group-hover:opacity-20`}
-                  />
-
-                  <div className="relative">
-                    {/* Project Preview Image or Abstract Accent UI Mockup */}
-                    <ProjectCardPreview
-                      project={project}
-                      hasImage={hasPhysicalImage}
-                      uiMockupLabel={t.projects.uiMockupLabel}
-                      onImageError={() =>
-                        setFailedImages((prev) => ({
-                          ...prev,
-                          [project.id]: true,
-                        }))
-                      }
-                    />
-
-                    {/* Meta Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-neutral-300">
-                        <FolderKanban className="h-3 w-3 text-neutral-400" />
-                        {project.category}
-                      </span>
-                      <span className="font-mono text-[11px] text-neutral-500">
-                        {project.period}
-                      </span>
-                    </div>
-
-                    {/* Title (Interactive Trigger covering card via ::after) */}
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-neutral-100 group-hover:text-white">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectId(project.id)}
-                        className="text-left focus:outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
-                      >
-                        {project.title}
-                      </button>
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-neutral-400">
-                      {project.subtitle}
-                    </p>
-
-                    {/* Roles */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.roles.map((role) => (
-                        <span
-                          key={role}
-                          className="rounded-lg border border-white/10 bg-neutral-950/80 px-2.5 py-1 font-mono text-[11px] text-neutral-200"
-                        >
-                          {role}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Summary */}
-                    <p className="mt-4 text-sm leading-relaxed text-neutral-400">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  {/* Bottom Tech Stack & Action Hint */}
-                  <div className="relative mt-6 pt-5 border-t border-white/[0.08] flex flex-col gap-4">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-neutral-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.techStack.length > 4 && (
-                        <span className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-neutral-400">
-                          +{project.techStack.length - 4}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs font-medium text-neutral-300 group-hover:text-cyan-300 transition-colors">
-                      <span>{t.projects.viewCaseStudy}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </div>
-                  </div>
-                </motion.article>
+                  project={project}
+                  index={index}
+                  spanClass={spanClass}
+                  hasPhysicalImage={hasPhysicalImage}
+                  uiMockupLabel={t.projects.uiMockupLabel}
+                  viewCaseStudyLabel={t.projects.viewCaseStudy}
+                  onSelect={() => setSelectedProjectId(project.id)}
+                  onImageError={() =>
+                    setFailedImages((prev) => ({
+                      ...prev,
+                      [project.id]: true,
+                    }))
+                  }
+                />
               );
             })}
           </AnimatePresence>

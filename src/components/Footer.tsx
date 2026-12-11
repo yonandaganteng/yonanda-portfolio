@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileData, type SocialLink } from "@/data/projects";
+import { EditorialTitle } from "./MaskedTextReveal";
+import { useStageTheme } from "./StageThemeProvider";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   switch (id) {
@@ -64,7 +66,8 @@ function SocialIcon({ id }: { id: SocialLink["id"] }) {
 export function Footer() {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { tokens } = useStageTheme();
 
   useEffect(() => {
     return () => {
@@ -122,12 +125,18 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             {/* Left Copy & Email Actions */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
-                <span>{t.footer.eyebrow}</span>
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-wider ${tokens.accentText}`}
+              >
+                <span>04 // {t.footer.eyebrow}</span>
               </div>
 
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-neutral-100 sm:text-3xl lg:text-4xl">
-                {t.footer.title}
+              <h2 className="mt-4 font-display text-2xl font-bold tracking-tighter text-neutral-100 sm:text-3xl lg:text-[2.35rem] leading-[1.12]">
+                <EditorialTitle
+                  key={`footer-title-${lang}`}
+                  text={t.footer.title}
+                  accent={t.footer.titleAccent}
+                />
               </h2>
               <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-400">
                 {t.footer.subtitle}
