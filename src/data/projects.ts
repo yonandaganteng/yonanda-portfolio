@@ -107,6 +107,57 @@ export function getStageThemePresets(lang: Language): StageThemePreset[] {
 const projectsByLang: Record<Language, Project[]> = {
   id: [
     {
+      id: 'eventsclick',
+      title: 'EventsClick — Corporate Portfolio & Marketing Platform',
+      subtitle:
+        'Platform portofolio digital dan media pemasaran terpadu untuk perusahaan event organizer EventsClick.',
+      category: 'System & PM',
+      roles: ['Project Manager'],
+      period: '2026',
+      summary:
+        'Memimpin roadmap pengembangan, arsitektur konten berbasis konversi, dan koordinasi tim lintas fungsi untuk peluncuran platform portofolio digital serta media pemasaran EventsClick.',
+      problem:
+        'EventsClick memerlukan wajah digital yang profesional untuk memamerkan rekam jejak penyelenggaraan acara sekaligus berfungsi sebagai media pemasaran yang memudahkan calon klien memahami layanan dan menghubungi tim sales.',
+      solution:
+        'Bertanggung jawab sebagai Project Manager dalam menyusun roadmap pengembangan, merancang arsitektur konten berbasis konversi (portofolio acara, katalog layanan, dan alur kontak cepat), mengoordinasikan tim desain & developer, serta memastikan kesiapan peluncuran sesuai target.',
+      deliverables: [
+        'Project Roadmap & WBS',
+        'Marketing-Oriented Information Architecture',
+        'Content & Showcase Strategy',
+        'UAT & Launch Checklist',
+      ],
+      techStack: [
+        'Project Management',
+        'Marketing Strategy',
+        'Company Profile',
+        'Web Delivery',
+      ],
+      workflowSteps: [
+        'Discovery & Marketing Goal Alignment',
+        'Sitemap & Conversion Funnel Planning',
+        'Sprint Coordination & Content Curation',
+        'Quality Assurance & Live Deployment',
+      ],
+      accentColor: 'from-sky-500 to-indigo-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Bertindak sebagai Project Manager dalam menyusun Project Roadmap & WBS, merancang arsitektur informasi berorientasi konversi pemasaran, mengoordinasikan sprint tim desain dan developer, serta memvalidasi kesiapan rilis melalui UAT.',
+        keyMetrics: [
+          'Project Roadmap & WBS Terstruktur',
+          'Arsitektur Portofolio, Layanan & Funnel Kontak Sales',
+          'UAT & Launch Checklist Tervalidasi Sesuai Target',
+        ],
+        architectureNotes:
+          'Menyelaraskan hierarki halaman antara portofolio rekam jejak acara, katalog layanan event organizer, dan titik konversi cepat menuju tim sales agar pengalaman pengunjung langsung mendukung tujuan pemasaran.',
+      },
+      mermaidDiagram: `flowchart LR
+    D["01. Discovery & Marketing Goal Alignment"] --> S["02. Sitemap & Conversion Funnel Planning"]
+    S --> C["03. Sprint Coordination & Content Curation"]
+    C --> Q{"04. Quality Assurance & UAT"}
+    Q -->|"Revisi Konten / UI"| C
+    Q -->|"Lolos Launch Checklist"| L(["Live Platform: Portofolio, Layanan & Sales Inquiry"])`,
+    },
+    {
       id: 'boysan-multimedia',
       title: 'Boysan Multimedia',
       subtitle: 'Platform Profil Perusahaan & Portofolio Layanan',
@@ -392,6 +443,57 @@ const projectsByLang: Record<Language, Project[]> = {
     },
   ],
   en: [
+    {
+      id: 'eventsclick',
+      title: 'EventsClick — Corporate Portfolio & Marketing Platform',
+      subtitle:
+        'Integrated digital portfolio and marketing platform for event organizer company EventsClick.',
+      category: 'System & PM',
+      roles: ['Project Manager'],
+      period: '2026',
+      summary:
+        'Led development roadmap planning, conversion-focused content architecture, and cross-functional team coordination for launching EventsClick’s digital portfolio and marketing platform.',
+      problem:
+        'EventsClick needed a professional digital presence to showcase its event track record while serving as a marketing channel that helps prospective clients explore services and connect with the sales team.',
+      solution:
+        'Served as Project Manager to define the development roadmap, structure conversion-focused content architecture (event showcase, service catalog, and rapid inquiry flows), coordinate design and engineering teams, and ensure on-schedule launch readiness.',
+      deliverables: [
+        'Project Roadmap & WBS',
+        'Marketing-Oriented Information Architecture',
+        'Content & Showcase Strategy',
+        'UAT & Launch Checklist',
+      ],
+      techStack: [
+        'Project Management',
+        'Marketing Strategy',
+        'Company Profile',
+        'Web Delivery',
+      ],
+      workflowSteps: [
+        'Discovery & Marketing Goal Alignment',
+        'Sitemap & Conversion Funnel Planning',
+        'Sprint Coordination & Content Curation',
+        'Quality Assurance & Live Deployment',
+      ],
+      accentColor: 'from-sky-500 to-indigo-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Acted as Project Manager overseeing end-to-end web delivery: authoring the Project Roadmap & WBS, structuring marketing-oriented information architecture, coordinating design and engineering sprints, and leading UAT launch readiness.',
+        keyMetrics: [
+          'Structured Project Roadmap & WBS',
+          'Conversion-Oriented Event Portfolio & Sales Funnel',
+          'Validated UAT & On-Schedule Launch Readiness',
+        ],
+        architectureNotes:
+          'Aligned site hierarchy across past event showcases, service catalog pages, and rapid sales contact conversion points so every visitor journey reinforces marketing objectives.',
+      },
+      mermaidDiagram: `flowchart LR
+    D["01. Discovery & Marketing Goal Alignment"] --> S["02. Sitemap & Conversion Funnel Planning"]
+    S --> C["03. Sprint Coordination & Content Curation"]
+    C --> Q{"04. Quality Assurance & UAT"}
+    Q -->|"Content / UI Refinement"| C
+    Q -->|"Passed Launch Checklist"| L(["Live Platform: Portfolio, Services & Sales Inquiry"])`,
+    },
     {
       id: 'boysan-multimedia',
       title: 'Boysan Multimedia',
@@ -1117,7 +1219,7 @@ export const profileData: ProfileData = {
     telemetryCards: [
       { code: 'SYS-01', label: 'Engineering Core', value: 'PM · SA · QA · Fullstack' },
       { code: 'OUT-02', label: 'Stage Routing', value: 'Resolume · vMix · NDI/HDMI' },
-      { code: 'DOC-03', label: 'Studi Kasus', value: '5 Proyek Terdokumentasi' },
+      { code: 'DOC-03', label: 'Studi Kasus', value: `${projectsByLang.id.length} Proyek Terdokumentasi` },
     ],
   },
   dualCore: {

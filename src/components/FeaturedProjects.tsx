@@ -33,6 +33,9 @@ function getCardSpanClass(index: number, total: number): string {
       ? "md:col-span-2 lg:col-span-2"
       : "md:col-span-1 lg:col-span-2";
   }
+  if (total === 4) {
+    return "md:col-span-1 lg:col-span-3";
+  }
   if (total === 5) {
     if (index < 2) {
       return "md:col-span-1 lg:col-span-3";
@@ -150,6 +153,12 @@ function getProjectSpotlight(accentColor: string): {
     return {
       spotlight: "rgba(244, 63, 94, 0.14)",
       border: "rgba(244, 63, 94, 0.65)",
+    };
+  }
+  if (accentColor.includes("indigo") || accentColor.includes("sky")) {
+    return {
+      spotlight: "rgba(99, 102, 241, 0.16)",
+      border: "rgba(129, 140, 248, 0.65)",
     };
   }
   return {

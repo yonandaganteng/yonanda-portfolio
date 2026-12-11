@@ -237,7 +237,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       telemetryCards: [
         { code: "SYS-01", label: "Inti Rekayasa", value: "PM · SA · QA · Fullstack" },
         { code: "OUT-02", label: "Routing Panggung", value: "Resolume · vMix · NDI/HDMI" },
-        { code: "DOC-03", label: "Studi Kasus", value: "5 Proyek Terdokumentasi" },
+        { code: "DOC-03", label: "Studi Kasus", value: "6 Proyek Terdokumentasi" },
       ],
     },
     dualCore: {
@@ -447,7 +447,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       telemetryCards: [
         { code: "SYS-01", label: "Engineering Core", value: "PM · SA · QA · Fullstack" },
         { code: "OUT-02", label: "Stage Routing", value: "Resolume · vMix · NDI/HDMI" },
-        { code: "DOC-03", label: "Case Studies", value: "5 Documented Projects" },
+        { code: "DOC-03", label: "Case Studies", value: "6 Documented Projects" },
       ],
     },
     dualCore: {

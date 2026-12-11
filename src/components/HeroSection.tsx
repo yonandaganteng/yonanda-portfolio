@@ -10,7 +10,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { profileData } from "@/data/projects";
+import { getProjects, profileData } from "@/data/projects";
 import { EditorialAccent, MaskedTextReveal } from "./MaskedTextReveal";
 import { PixelAvatar } from "./PixelAvatar";
 import { useStageTheme } from "./StageThemeProvider";
@@ -60,6 +60,7 @@ export function HeroSection() {
   const { lang, t } = useLanguage();
   const { preset, tokens } = useStageTheme();
   const { hero } = t;
+  const projectCount = getProjects(lang).length;
 
   return (
     <section
@@ -233,21 +234,28 @@ export function HeroSection() {
           variants={itemVariants}
           className="mt-12 grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 bg-neutral-900/45 backdrop-blur-md sm:grid-cols-3 sm:divide-x sm:divide-y-0"
         >
-          {hero.telemetryCards.map((item) => (
-            <div key={item.code} className="px-5 py-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
-                  {item.label}
-                </span>
-                <span className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-neutral-400">
-                  {item.code}
-                </span>
+          {hero.telemetryCards.map((item) => {
+            const displayValue =
+              item.code === "DOC-03"
+                ? item.value.replace(/^\d+/, String(projectCount))
+                : item.value;
+
+            return (
+              <div key={item.code} className="px-5 py-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                    {item.label}
+                  </span>
+                  <span className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-neutral-400">
+                    {item.code}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-sm font-medium text-neutral-200">
+                  {displayValue}
+                </p>
               </div>
-              <p className="mt-1.5 text-sm font-medium text-neutral-200">
-                {item.value}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </motion.div>
       </motion.div>
     </section>
