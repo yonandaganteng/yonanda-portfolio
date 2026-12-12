@@ -496,6 +496,7 @@ const projectsByLang: Record<Language, Project[]> = {
     },
     {
       id: 'boysan-multimedia',
+      docUrl: '/docs/boysan-report.pdf'
       title: 'Boysan Multimedia',
       subtitle: 'Company Profile & Multimedia Portfolio Platform',
       category: 'System & PM',
