@@ -11,9 +11,11 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getProjects, profileData } from "@/data/projects";
+import { scrollToSection } from "@/lib/scroll";
 import { EditorialAccent, MaskedTextReveal } from "./MaskedTextReveal";
 import { PixelAvatar } from "./PixelAvatar";
 import { useStageTheme } from "./StageThemeProvider";
+import { GlowButton } from "./ui/glow-button";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -201,13 +203,16 @@ export function HeroSection() {
               variants={itemVariants}
               className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center"
             >
-              <a
-                href={profileData.hero.primaryCta.href}
-                className={`group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.primaryButton}`}
+              <GlowButton
+                type="button"
+                trigger="always"
+                colors={tokens.glowButtonColors}
+                onClick={() => scrollToSection(profileData.hero.primaryCta.href)}
+                className="group text-sm font-semibold"
               >
                 <span>{hero.primaryCta}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </a>
+              </GlowButton>
               <a
                 href={profileData.hero.secondaryCta.href}
                 className={`group inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-neutral-100 backdrop-blur-md transition-all duration-300 focus:outline-none focus-visible:ring-2 ${tokens.secondaryButton}`}

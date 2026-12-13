@@ -5,7 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, ChevronDown, Menu, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profileData } from "@/data/projects";
+import { scrollToSection } from "@/lib/scroll";
 import { useStageTheme } from "./StageThemeProvider";
+import { GlowButton } from "./ui/glow-button";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,6 +56,11 @@ export function Navbar() {
   const handleLinkClick = () => {
     setMobileOpen(false);
     setStageMenuOpen(false);
+  };
+
+  const handleHireClick = () => {
+    handleLinkClick();
+    scrollToSection("#contact");
   };
 
   return (
@@ -234,13 +241,18 @@ export function Navbar() {
             </div>
 
             {/* Hire / Collaborate CTA */}
-            <a
-              href="#contact"
-              className={`hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs lg:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 ${tokens.navCta}`}
-            >
-              <span>{t.nav.hireCta}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            <div className="hidden sm:inline-flex shrink-0">
+              <GlowButton
+                type="button"
+                trigger="hover"
+                colors={tokens.glowButtonColors}
+                onClick={handleHireClick}
+                className="text-xs px-4 py-2"
+              >
+                <span>{t.nav.hireCta}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </GlowButton>
+            </div>
 
             {/* Mobile Menu Toggle */}
             <button

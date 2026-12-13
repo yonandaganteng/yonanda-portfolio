@@ -37,6 +37,7 @@ export interface StageThemeTokens {
   borderSpotlightRgba: string;
   borderSweepClass: string;
   marqueeDotClass: string;
+  glowButtonColors: [string, string];
 }
 
 const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
@@ -67,6 +68,7 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     borderSpotlightRgba: "rgba(34, 211, 238, 0.65)",
     borderSweepClass: "from-transparent via-cyan-300 to-cyan-500/70",
     marqueeDotClass: "bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.85)]",
+    glowButtonColors: ["#06b6d4", "#3b2cff"],
   },
   "resolume-magenta": {
     glowPrimary: "bg-fuchsia-500/22",
@@ -95,6 +97,7 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     borderSpotlightRgba: "rgba(232, 121, 249, 0.65)",
     borderSweepClass: "from-transparent via-fuchsia-300 to-pink-500/70",
     marqueeDotClass: "bg-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.85)]",
+    glowButtonColors: ["#ec4899", "#8b5cf6"],
   },
   "matrix-emerald": {
     glowPrimary: "bg-emerald-500/20",
@@ -123,6 +126,7 @@ const STAGE_THEME_TOKENS: Record<StageThemeId, StageThemeTokens> = {
     borderSpotlightRgba: "rgba(52, 211, 153, 0.65)",
     borderSweepClass: "from-transparent via-emerald-300 to-teal-400/70",
     marqueeDotClass: "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.85)]",
+    glowButtonColors: ["#10b981", "#06b6d4"],
   },
 };
 

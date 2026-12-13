@@ -7,6 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { profileData, type SocialLink } from "@/data/projects";
 import { EditorialTitle } from "./MaskedTextReveal";
 import { useStageTheme } from "./StageThemeProvider";
+import { GlowButton } from "./ui/glow-button";
 
 function SocialIcon({ id }: { id: SocialLink["id"] }) {
   switch (id) {
@@ -191,13 +192,19 @@ export function Footer() {
                   </span>
                 </button>
 
-                <a
-                  href={`mailto:${profileData.email}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-100 px-5 py-3 text-sm font-semibold text-neutral-950 transition-all hover:bg-white hover:shadow-[0_0_24px_rgba(34,211,238,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                <GlowButton
+                  type="button"
+                  trigger="always"
+                  colors={tokens.glowButtonColors}
+                  onClick={() => {
+                    window.location.href = `mailto:${profileData.email}`;
+                  }}
+                  aria-label={`${t.footer.sendEmailBtn} (${profileData.email})`}
+                  className="text-sm font-semibold"
                 >
                   <Mail className="h-4 w-4" />
                   <span>{t.footer.sendEmailBtn}</span>
-                </a>
+                </GlowButton>
               </div>
             </div>
 
