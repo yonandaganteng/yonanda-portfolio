@@ -184,6 +184,7 @@ const projectsByLang: Record<Language, Project[]> = {
         'UAT & Peluncuran Platform',
       ],
       image: '/projects/boysan.png',
+      docUrl: '/docs/boysan-report.pdf',
       accentColor: 'from-cyan-500 to-blue-600',
       caseStudyDetails: {
         roleResponsibility:
@@ -521,6 +522,7 @@ const projectsByLang: Record<Language, Project[]> = {
         'UAT & Platform Launch',
       ],
       image: '/projects/boysan.png',
+      docUrl: '/docs/boysan-report.pdf',
       accentColor: 'from-cyan-500 to-blue-600',
       caseStudyDetails: {
         roleResponsibility:
