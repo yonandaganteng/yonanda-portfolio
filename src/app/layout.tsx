@@ -3,6 +3,7 @@ import {
   Geist,
   Instrument_Serif,
   JetBrains_Mono,
+  Recursive,
   Syne,
 } from "next/font/google";
 import "./globals.css";
@@ -31,6 +32,14 @@ const instrumentSerif = Instrument_Serif({
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const recursiveVariable = Recursive({
+  variable: "--font-variable",
+  weight: "variable",
+  axes: ["slnt"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -68,7 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${syneDisplay.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${syneDisplay.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${recursiveVariable.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-neutral-950 text-neutral-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-100">
         <LanguageProvider>{children}</LanguageProvider>

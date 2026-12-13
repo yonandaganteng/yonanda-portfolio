@@ -12,10 +12,10 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { getProjects, profileData } from "@/data/projects";
 import { scrollToSection } from "@/lib/scroll";
-import { EditorialAccent, MaskedTextReveal } from "./MaskedTextReveal";
 import { PixelAvatar } from "./PixelAvatar";
 import { useStageTheme } from "./StageThemeProvider";
 import { GlowButton } from "./ui/glow-button";
+import VariableFontCursorProximityDual from "./ui/m-variable-font-cursor-proximity-2";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -142,30 +142,24 @@ export function HeroSection() {
             </motion.div>
 
             {/* Main Display Headline */}
-            <div className="mt-6">
-              <h1
-                key={lang}
-                className="font-display text-[2.15rem] font-bold tracking-tighter text-neutral-100 sm:text-5xl lg:text-[2.8rem] xl:text-[3.2rem] leading-[1.06]"
-              >
-                <MaskedTextReveal trigger="mount" delay={0.04}>
-                  {hero.headlinePrefix.trim()}
-                </MaskedTextReveal>
-                <MaskedTextReveal trigger="mount" delay={0.13}>
-                  <EditorialAccent className="text-[1.16em] leading-[0.98]">
-                    {hero.headlineHighlight}
-                  </EditorialAccent>
-                </MaskedTextReveal>
-                <MaskedTextReveal trigger="mount" delay={0.22}>
-                  {hero.headlineSuffix.trim()}
-                </MaskedTextReveal>
+            <motion.div variants={itemVariants} className="mt-6">
+              <h1 className="sr-only">
+                {hero.headlineTop} — {hero.headlineBottom}
               </h1>
-              <motion.p
-                variants={itemVariants}
-                className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg"
-              >
+              <div aria-hidden="true">
+                <VariableFontCursorProximityDual
+                  key={`hero-vf-${lang}`}
+                  topText={hero.headlineTop}
+                  bottomText={hero.headlineBottom}
+                  className="font-[family-name:var(--font-variable)]"
+                  topClassName="text-[1.95rem] sm:text-[2.75rem] lg:text-[2.6rem] xl:text-[3.1rem] leading-[1.08] tracking-tight text-neutral-100"
+                  bottomClassName={`text-[1.95rem] sm:text-[2.75rem] lg:text-[2.6rem] xl:text-[3.1rem] leading-[1.08] tracking-tight transition-colors duration-700 ${tokens.variableHeadlineBottomClass}`}
+                />
+              </div>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-400 sm:text-lg">
                 {hero.subheadline}
-              </motion.p>
-            </div>
+              </p>
+            </motion.div>
 
             {/* Triple Role Identity Strip */}
             <motion.div

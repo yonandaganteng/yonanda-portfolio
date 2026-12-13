@@ -20,6 +20,8 @@ export interface TranslationDictionary {
     availability: string;
     eyebrow: string;
     stageBadgePrefix: string;
+    headlineTop: string;
+    headlineBottom: string;
     headlinePrefix: string;
     headlineHighlight: string;
     headlineSuffix: string;
@@ -210,6 +212,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       availability: "Terbuka untuk Proyek Software & Produksi Live",
       eyebrow: "Mahasiswa Software Engineering (TRPL)",
       stageBadgePrefix: "Stage",
+      headlineTop: "Merancang Sistem",
+      headlineBottom: "Mengarahkan Visual Live",
       headlinePrefix: "Merancang ",
       headlineHighlight: "Arsitektur Sistem",
       headlineSuffix: " & Mengendalikan Visual Panggung Real-Time.",
@@ -420,6 +424,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       availability: "Open for Software Projects & Live Production",
       eyebrow: "Software Engineering (TRPL) Student",
       stageBadgePrefix: "Stage",
+      headlineTop: "Architecting Systems",
+      headlineBottom: "Directing Live Visuals",
       headlinePrefix: "Architecting ",
       headlineHighlight: "Scalable Systems",
       headlineSuffix: " & Directing Real-Time Stage Visuals.",
