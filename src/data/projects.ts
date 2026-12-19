@@ -158,6 +158,111 @@ const projectsByLang: Record<Language, Project[]> = {
     Q -->|"Lolos Launch Checklist"| L(["Live Platform: Portofolio, Layanan & Sales Inquiry"])`,
     },
     {
+      id: 'circle-app',
+      title: 'CIRCLE?! 2026 Edition — Multiplayer Social Receipt App',
+      subtitle:
+        'Aplikasi web kuis & voting sosial multiplayer bergaya Spotify Wrapped dengan ekspor kartu receipt 9:16.',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer', 'Product Designer'],
+      period: '2026',
+      summary:
+        'Merancang dan membangun aplikasi web kuis & voting sosial multiplayer real-time bergaya Spotify Wrapped dengan sinkronisasi Supabase Realtime dan ekspor kartu receipt 9:16.',
+      problem:
+        'Interaksi dan kuis pertemanan sering terasa kurang interaktif serta belum memiliki format visual yang langsung siap dibagikan ke media sosial.',
+      solution:
+        'Merancang dan membangun aplikasi web real-time menggunakan React, Vite, Tailwind CSS, dan Supabase Realtime (Anonymous Auth & RLS) dengan estetika neo-brutalist modern, sinkronisasi voting instan, serta fitur ekspor gambar PNG 9:16.',
+      deliverables: [
+        'Supabase Realtime Voting Engine',
+        '9:16 Wrapped Receipt Exporter',
+        'Anonymous Auth & RLS Security',
+        'Vercel Production Deployment',
+      ],
+      techStack: [
+        'React',
+        'Vite',
+        'Supabase Realtime',
+        'Tailwind CSS',
+        'Product Design',
+      ],
+      workflowSteps: [
+        'Masuk Room & Anonymous Auth',
+        'Sinkronisasi Kuis & Voting Real-Time',
+        'Agregasi Hasil & Skor Circle',
+        'Ekspor Kartu Receipt PNG 9:16',
+      ],
+      demoUrl: 'https://circle-app-wine.vercel.app',
+      accentColor: 'from-fuchsia-500 to-pink-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Bertindak sebagai Fullstack Developer sekaligus Product Designer dalam merancang pengalaman neo-brutalist modern, mengintegrasikan Supabase Realtime dengan Anonymous Auth & RLS, membangun engine voting instan, serta mengembangkan ekspor kartu receipt 9:16.',
+        keyMetrics: [
+          'Sinkronisasi Voting Real-Time via Supabase',
+          'Proteksi Room dengan Anonymous Auth & RLS',
+          'Ekspor Kartu Receipt PNG 9:16 Siap Bagikan',
+        ],
+        architectureNotes:
+          'Memanfaatkan Supabase Anonymous Auth dan Row Level Security (RLS) untuk menjaga keamanan sesi tanpa friction login, kanal Realtime untuk pembaruan suara instan antar pemain, serta renderer kartu client-side berasio 9:16 untuk output PNG siap unggah.',
+      },
+      mermaidDiagram: `flowchart LR
+    P(["Pemain / Grup Pertemanan"]) --> Auth["Anonymous Auth & Masuk Room"]
+    Auth -->|"Terverifikasi RLS"| Sync["Supabase Realtime Voting Engine"]
+    Sync -->|"Siaran Voting Instan"| Tally["Agregasi Hasil & Kartu Receipt"]
+    Tally --> Export(["Ekspor Gambar PNG 9:16"])`,
+    },
+    {
+      id: 'meja-qr',
+      title: 'MejaQR — Smart Cafe QR Menu & Promo Platform',
+      subtitle:
+        'Aplikasi menu QR kafe mobile-first dengan backend Go dan antarmuka promo & reservasi yang hangat.',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer', 'UI/UX Designer'],
+      period: '2026',
+      summary:
+        'Membangun platform menu QR kafe mobile-first dengan backend Go (Golang) REST API, antarmuka promo yang hangat, serta alur reservasi WhatsApp/Instagram yang siap produksi di Vercel.',
+      problem:
+        'Kafe membutuhkan alternatif menu digital yang cepat dibuka di ponsel pelanggan tanpa tampilan dashboard atau katalog yang penuh sesak.',
+      solution:
+        'Membangun platform menu QR kafe dengan backend Go (Golang) dan frontend responsif bertema hangat yang dilengkapi MeniscusTabBar, hero promo, carousel mockup, tautan reservasi WhatsApp/Instagram, serta konfigurasi CORS produksi antara API dan Vercel.',
+      deliverables: [
+        'Go REST API Backend',
+        'Mobile-First QR Menu UI',
+        'Cafe Profile & Promo Dashboard',
+        'Production CORS & Vercel Deployment',
+      ],
+      techStack: [
+        'Go (Golang)',
+        'REST API',
+        'Mobile-First UI',
+        'QR Menu',
+        'Vercel',
+      ],
+      workflowSteps: [
+        'Scan QR Meja di Ponsel',
+        'Fetch Menu & Promo via Go API',
+        'Eksplorasi Menu & MeniscusTabBar',
+        'Reservasi via WhatsApp / Instagram',
+      ],
+      demoUrl: 'https://meja-qr.vercel.app',
+      accentColor: 'from-amber-500 to-orange-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Bertindak sebagai Fullstack Developer sekaligus UI/UX Designer: mengembangkan REST API backend dengan Go (Golang), merancang antarmuka mobile-first bertema hangat (MeniscusTabBar, hero promo, carousel mockup), serta mengatur integrasi CORS produksi antara API dan Vercel.',
+        keyMetrics: [
+          'Backend REST API Ringan Berbasis Go (Golang)',
+          'Antarmuka Mobile-First dengan MeniscusTabBar & Hero Promo',
+          'Integrasi CORS Produksi API ↔ Vercel & Reservasi Instan',
+        ],
+        architectureNotes:
+          'Memisahkan layanan data menu dan promo pada Go REST API dari frontend responsif yang di-deploy di Vercel dengan konfigurasi kebijakan CORS produksi ketat agar akses menu via QR meja tetap cepat, aman, dan mulus di perangkat mobile.',
+      },
+      mermaidDiagram: `flowchart LR
+    G(["Pelanggan Kafe"]) -->|"Scan QR Meja"| UI["Mobile-First QR Menu UI (Vercel)"]
+    UI -->|"Request Terverifikasi CORS"| API["Go (Golang) REST API"]
+    API -->|"Data Menu & Promo"| UI
+    UI --> Nav["MeniscusTabBar & Carousel Mockup"]
+    Nav --> Res(["Tautan Reservasi WhatsApp / Instagram"])`,
+    },
+    {
       id: 'boysan-multimedia',
       title: 'Boysan Multimedia',
       subtitle: 'Platform Profil Perusahaan & Portofolio Layanan',
@@ -494,6 +599,111 @@ const projectsByLang: Record<Language, Project[]> = {
     C --> Q{"04. Quality Assurance & UAT"}
     Q -->|"Content / UI Refinement"| C
     Q -->|"Passed Launch Checklist"| L(["Live Platform: Portfolio, Services & Sales Inquiry"])`,
+    },
+    {
+      id: 'circle-app',
+      title: 'CIRCLE?! 2026 Edition — Multiplayer Social Receipt App',
+      subtitle:
+        'Multiplayer social quiz and voting web app inspired by Spotify Wrapped with 9:16 shareable receipt exports.',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer', 'Product Designer'],
+      period: '2026',
+      summary:
+        'Designed and built a real-time multiplayer social quiz and voting web app inspired by Spotify Wrapped, powered by Supabase Realtime sync and 9:16 shareable receipt exports.',
+      problem:
+        'Friend group quizzes often lack real-time interactivity and share-ready visual formats built for social media.',
+      solution:
+        'Designed and built a real-time web app using React, Vite, Tailwind CSS, and Supabase Realtime (Anonymous Auth & RLS) with modern neo-brutalist aesthetics, live voting sync, and 9:16 PNG card exports.',
+      deliverables: [
+        'Supabase Realtime Voting Engine',
+        '9:16 Wrapped Receipt Exporter',
+        'Anonymous Auth & RLS Security',
+        'Vercel Production Deployment',
+      ],
+      techStack: [
+        'React',
+        'Vite',
+        'Supabase Realtime',
+        'Tailwind CSS',
+        'Product Design',
+      ],
+      workflowSteps: [
+        'Room Join & Anonymous Auth',
+        'Real-Time Quiz & Voting Sync',
+        'Circle Results Aggregation',
+        '9:16 PNG Receipt Export',
+      ],
+      demoUrl: 'https://circle-app-wine.vercel.app',
+      accentColor: 'from-fuchsia-500 to-pink-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Served as both Fullstack Developer and Product Designer: crafting the modern neo-brutalist UI/UX, integrating Supabase Realtime with Anonymous Auth & RLS, building the live voting engine, and implementing 9:16 receipt exports.',
+        keyMetrics: [
+          'Real-Time Voting Sync via Supabase',
+          'Frictionless Anonymous Auth & RLS Policies',
+          'Share-Ready 9:16 PNG Receipt Export',
+        ],
+        architectureNotes:
+          'Leverages Supabase Anonymous Auth and Row Level Security (RLS) for zero-friction protected rooms, Realtime channels for instant vote sync across players, and a client-side 9:16 card renderer producing social-ready PNG exports.',
+      },
+      mermaidDiagram: `flowchart LR
+    P(["Player / Friend Group"]) --> Auth["Anonymous Auth & Room Join"]
+    Auth -->|"RLS Verified"| Sync["Supabase Realtime Voting Engine"]
+    Sync -->|"Live Vote Broadcast"| Tally["Circle Results & Receipt Builder"]
+    Tally --> Export(["9:16 PNG Wrapped Receipt Export"])`,
+    },
+    {
+      id: 'meja-qr',
+      title: 'MejaQR — Smart Cafe QR Menu & Promo Platform',
+      subtitle:
+        'Mobile-first cafe QR menu app powered by a Go backend with warm promo and reservation flows.',
+      category: 'Web & Fullstack',
+      roles: ['Fullstack Developer', 'UI/UX Designer'],
+      period: '2026',
+      summary:
+        'Built a mobile-first cafe QR menu platform powered by a Go (Golang) REST API backend, warm promo-driven UI, and WhatsApp/Instagram reservation flows deployed to production on Vercel.',
+      problem:
+        'Cafes need a fast, mobile-first digital menu alternative without cluttered layouts or slow browsing.',
+      solution:
+        'Built a cafe QR menu platform with a Go backend and warm responsive frontend featuring MeniscusTabBar, hero promo cards, phone mockup carousel, WhatsApp/Instagram reservation links, and production CORS integration on Vercel.',
+      deliverables: [
+        'Go REST API Backend',
+        'Mobile-First QR Menu UI',
+        'Cafe Profile & Promo Dashboard',
+        'Production CORS & Vercel Deployment',
+      ],
+      techStack: [
+        'Go (Golang)',
+        'REST API',
+        'Mobile-First UI',
+        'QR Menu',
+        'Vercel',
+      ],
+      workflowSteps: [
+        'Table QR Scan on Mobile',
+        'Fetch Menu & Promos via Go API',
+        'Browse Menu & MeniscusTabBar',
+        'Reserve via WhatsApp / Instagram',
+      ],
+      demoUrl: 'https://meja-qr.vercel.app',
+      accentColor: 'from-amber-500 to-orange-600',
+      caseStudyDetails: {
+        roleResponsibility:
+          'Served as both Fullstack Developer and UI/UX Designer: built the Go (Golang) REST API backend, designed the warm mobile-first UI (MeniscusTabBar, hero promo cards, phone mockup carousel), and configured production CORS between the API and Vercel.',
+        keyMetrics: [
+          'Lightweight Go (Golang) REST API Backend',
+          'Mobile-First UI with MeniscusTabBar & Hero Promos',
+          'Production API ↔ Vercel CORS & Direct Reservations',
+        ],
+        architectureNotes:
+          'Decouples menu and promo data delivery inside a Go REST API from the responsive frontend hosted on Vercel, wired with strict production CORS policies for fast, reliable mobile QR scanning and browsing.',
+      },
+      mermaidDiagram: `flowchart LR
+    G(["Cafe Guest"]) -->|"Scan Table QR"| UI["Mobile-First QR Menu UI (Vercel)"]
+    UI -->|"CORS-Verified Request"| API["Go (Golang) REST API"]
+    API -->|"Menu & Promo Payload"| UI
+    UI --> Nav["MeniscusTabBar & Mockup Carousel"]
+    Nav --> Res(["WhatsApp / Instagram Reservation Link"])`,
     },
     {
       id: 'boysan-multimedia',
