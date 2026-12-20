@@ -12,8 +12,10 @@ import {
   FileText,
   Layers,
   ShieldCheck,
+  Sparkles,
   UserCheck,
   Workflow,
+  Wrench,
   Zap,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -28,11 +30,13 @@ import { SpotlightCard } from "./SpotlightCard";
 interface ProjectDetailViewProps {
   projectId: string;
   hasRealImage: boolean;
+  availableGallery?: string[];
 }
 
 export function ProjectDetailView({
   projectId,
   hasRealImage,
+  availableGallery = [],
 }: ProjectDetailViewProps) {
   const { lang, setLang, t } = useLanguage();
   const localizedProjects = getProjects(lang);
@@ -49,6 +53,8 @@ export function ProjectDetailView({
     localizedProjects[(safeIndex + 1) % localizedProjects.length];
 
   const { docPage } = t;
+  const visibleGallery =
+    project.gallery?.filter((item) => availableGallery.includes(item.src)) ?? [];
 
   const artifactSlots = [
     {
@@ -321,6 +327,57 @@ export function ProjectDetailView({
               ))}
             </ul>
           </div>
+
+          {/* Optional Key Features Section */}
+          {project.keyFeatures && project.keyFeatures.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-neutral-900/45 p-6">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-300">
+                <Sparkles className="h-4 w-4" />
+                <h3>Key Features</h3>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                {project.keyFeatures.map((feature) => (
+                  <div
+                    key={feature.title}
+                    className="rounded-xl border border-white/[0.08] bg-neutral-950/70 p-4"
+                  >
+                    <h4 className="text-sm font-semibold text-neutral-100">
+                      {feature.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-400">
+                      {feature.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Optional Engineering Highlights Section */}
+          {project.engineeringHighlights &&
+            project.engineeringHighlights.length > 0 && (
+              <div className="rounded-2xl border border-white/10 bg-neutral-900/45 p-6">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-indigo-300">
+                  <Wrench className="h-4 w-4" />
+                  <h3>Engineering Highlights &amp; Challenges Solved</h3>
+                </div>
+                <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                  {project.engineeringHighlights.map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl border border-white/[0.08] bg-neutral-950/70 p-4"
+                    >
+                      <h4 className="text-sm font-semibold text-neutral-100">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-400">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
         </section>
 
         {/* 3. Visualisasi Interaktif workflowSteps */}
@@ -386,15 +443,40 @@ export function ProjectDetailView({
               <BrowserWireframeMockup project={project} />
             )}
 
-            {/* Preview / Download Full PDF & Live Demo */}
+            {/* Preview / Download Full PDF, Live Demo & GitHub */}
             <div className="mt-5 border-t border-white/10 pt-5">
               <DocActionButtons
                 docUrl={project.docUrl}
                 demoUrl={project.demoUrl}
+                githubUrl={project.githubUrl}
                 accentColor={project.accentColor}
               />
             </div>
           </div>
+
+          {/* Optional Screenshot Gallery (auto-appears once files exist in public/images/...) */}
+          {visibleGallery.length > 0 && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {visibleGallery.map((shot) => (
+                <figure
+                  key={shot.src}
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900/50"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    className="aspect-[4/3] w-full bg-neutral-950 object-contain p-1.5"
+                  />
+                  {shot.caption && (
+                    <figcaption className="border-t border-white/10 px-3.5 py-2.5 font-mono text-[11px] text-neutral-300">
+                      {shot.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
 
           {/* BPMN / ERD / Test Case Diagram Preview Slots */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

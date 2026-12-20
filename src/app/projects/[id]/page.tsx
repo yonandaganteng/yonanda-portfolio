@@ -51,10 +51,18 @@ export default async function ProjectDetailPage({
   }
 
   const hasRealImage = checkImageExists(project.image);
+  const availableGallery =
+    project.gallery
+      ?.filter((item) => checkImageExists(item.src))
+      .map((item) => item.src) ?? [];
 
   return (
     <MotionProvider>
-      <ProjectDetailView projectId={project.id} hasRealImage={hasRealImage} />
+      <ProjectDetailView
+        projectId={project.id}
+        hasRealImage={hasRealImage}
+        availableGallery={availableGallery}
+      />
     </MotionProvider>
   );
 }

@@ -134,31 +134,38 @@ function getProjectSpotlight(accentColor: string): {
   spotlight: string;
   border: string;
 } {
-  if (accentColor.includes("emerald")) {
+  const lower = accentColor.toLowerCase();
+  if (lower.includes("f5b700") || lower.includes("d49b00") || lower.includes("0b132b")) {
+    return {
+      spotlight: "rgba(245, 183, 0, 0.16)",
+      border: "rgba(245, 183, 0, 0.72)",
+    };
+  }
+  if (lower.includes("emerald")) {
     return {
       spotlight: "rgba(52, 211, 153, 0.14)",
       border: "rgba(52, 211, 153, 0.65)",
     };
   }
-  if (accentColor.includes("purple") || accentColor.includes("pink")) {
+  if (lower.includes("purple") || lower.includes("pink")) {
     return {
       spotlight: "rgba(217, 70, 239, 0.14)",
       border: "rgba(217, 70, 239, 0.65)",
     };
   }
-  if (accentColor.includes("amber") || accentColor.includes("orange")) {
+  if (lower.includes("amber") || lower.includes("orange")) {
     return {
       spotlight: "rgba(251, 191, 36, 0.14)",
       border: "rgba(251, 191, 36, 0.65)",
     };
   }
-  if (accentColor.includes("rose") || accentColor.includes("red")) {
+  if (lower.includes("rose") || lower.includes("red")) {
     return {
       spotlight: "rgba(244, 63, 94, 0.14)",
       border: "rgba(244, 63, 94, 0.65)",
     };
   }
-  if (accentColor.includes("indigo") || accentColor.includes("sky")) {
+  if (lower.includes("indigo") || lower.includes("sky")) {
     return {
       spotlight: "rgba(99, 102, 241, 0.16)",
       border: "rgba(129, 140, 248, 0.65)",

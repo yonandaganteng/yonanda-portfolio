@@ -6,6 +6,17 @@ export interface CaseStudyDetails {
   architectureNotes: string;
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectFeatureItem {
+  title: string;
+  description: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,10 +31,14 @@ export interface Project {
   techStack: string[];
   workflowSteps: string[];
   image?: string;
+  gallery?: ProjectGalleryItem[];
   demoUrl?: string;
+  githubUrl?: string;
   docUrl?: string;
   accentColor: string;
   mermaidDiagram?: string;
+  keyFeatures?: ProjectFeatureItem[];
+  engineeringHighlights?: ProjectFeatureItem[];
   caseStudyDetails?: CaseStudyDetails;
 }
 
@@ -106,6 +121,145 @@ export function getStageThemePresets(lang: Language): StageThemePreset[] {
 
 const projectsByLang: Record<Language, Project[]> = {
   id: [
+    {
+      id: 'skyear-2026',
+      title: 'Skyear 2026',
+      subtitle: 'Interactive Year-End Recap & Collective 2027 Wish Wall',
+      category: 'Web & Fullstack',
+      roles: ['Product Designer', 'Solo Full-Stack Engineer'],
+      period: 'December 2026',
+      summary:
+        'A zero-login seasonal web experience blending intimate 2026 self-reflection with a real-time collective night sky of 2027 wishes—built with an interactive HTML5 starfield, live song search, client-side 9:16 IG Story card export, and Supabase.',
+      problem:
+        'Year-end recaps are widely shared on social media, yet most are locked behind accounts or static templates with short engagement spans.',
+      solution:
+        'Skyear 2026 pairs two complementary loops: (1) Personal Reflection (Viral Loop) — a frictionless, no-signup 7-step bilingual (ID | EN) Wrapped wizard that transforms a user’s year, including their song of the year and a short personal letter, into an editorial 9:16 Instagram Story card; and (2) Collective Experience (Retention Loop) — a shared interactive sky where users launch a wish for 2027 as a glowing star, explore anonymous wishes from others, send reactions ("Aamiin / Manifesting ✨"), and revisit their own star.',
+      deliverables: [
+        'Interactive 3-Layer HTML5 Starfield Canvas',
+        '7-Step Bilingual Wrapped Wizard (ID | EN)',
+        'Live Deezer Song Search Proxy & 30s Audio Preview',
+        '1080×1920px Client-Side 9:16 PNG Exporter (3 Themes)',
+        'Moderated Supabase Collective 2027 Wish Wall',
+        'Ambient Web Audio & Midnight Celebration Mode',
+      ],
+      techStack: [
+        'React',
+        'Vite',
+        'TypeScript',
+        'Tailwind CSS',
+        'HTML5 Canvas API',
+        'Web Audio API',
+        'Web Share API',
+        'Supabase (PostgreSQL / RLS / RPC)',
+        'Vercel Serverless Functions',
+        'Deezer Public Search API',
+        'Cloudflare DNS',
+        'Vercel Analytics',
+        'Creative Engineering',
+        'UI/UX Design',
+      ],
+      workflowSteps: [
+        '7-Step Bilingual 2026 Recap Wizard',
+        'Live Song Search (/api/songs Proxy)',
+        'Client-Side 9:16 Canvas PNG Export',
+        'Launch 2027 Wish Star to Collective Sky',
+      ],
+      image: '/images/skyear/cover.png',
+      gallery: [
+        {
+          src: '/images/skyear/cover.png',
+          alt: 'Skyear 2026 celestial landing view with interactive starfield canvas',
+          caption: 'Cover & 3-Layer Celestial Starfield',
+        },
+        {
+          src: '/images/skyear/card-preview.png',
+          alt: 'Skyear 2026 9:16 Instagram Story wrapped card export preview',
+          caption: '1080×1920px Client-Side 9:16 Story Card Export',
+        },
+        {
+          src: '/images/skyear/mobile-sky.png',
+          alt: 'Skyear 2026 mobile-first collective 2027 wish wall sky view',
+          caption: 'Mobile-First Collective 2027 Wish Wall',
+        },
+      ],
+      demoUrl: 'https://skyear2026.yylabs.my.id',
+      githubUrl: 'https://github.com/yonandaganteng/skyear',
+      accentColor: 'from-[#0B132B] via-[#1C2A4A] to-[#D49B00]',
+      keyFeatures: [
+        {
+          title: 'Interactive 3-Layer Starfield Canvas',
+          description:
+            'Custom HTML5 Canvas rendering a deep-navy celestial sky with organic star placement (rejection sampling), twinkling micro-stardust, random shooting stars, parallax motion, and mobile-optimized pointer hitboxes (28px+) with ghost-click protection.',
+        },
+        {
+          title: '7-Step Bilingual Wrapped Wizard (ID | EN)',
+          description:
+            'Captures name, best moment, song of the year, biggest lesson, proudest moment, one word for 2026, and an optional short note to someone—complete with instant language switching without resetting form state.',
+        },
+        {
+          title: 'Live Song Search & 30s Audio Preview',
+          description:
+            'Integrated Deezer Search API through a custom Vercel Serverless proxy (/api/songs) with debounced search, album artwork, 30-second audio playback, quick picks, and manual fallback.',
+        },
+        {
+          title: '100% Client-Side 9:16 PNG Exporter (1080×1920px)',
+          description:
+            'Native HTML5 Canvas renderer featuring dynamic vertical flow layout, Instagram Story safe zones, 3 selectable themes (Midnight Navy, Mustard Glow, Starlight Minimalist), font-readiness synchronization (document.fonts.ready), CORS-safe artwork fallbacks, and native mobile sharing via Web Share API (navigator.share).',
+        },
+        {
+          title: 'Moderated Collective Wish Wall',
+          description:
+            'Powered by Supabase PostgreSQL with Row Level Security (RLS), security definer RPCs for safe reaction increments and auto-hide reporting (≥3 reports), layered profanity/leetspeak/link moderation, client-side rate limiting, launch-to-sky animation, and localStorage "My Star" highlighting.',
+        },
+        {
+          title: 'Ambient Web Audio & Midnight Celebration Mode',
+          description:
+            'Lightweight zero-asset ambient sound synthesizer via Web Audio API plus a real-time countdown that transitions automatically into a 2027 celebration banner and meteor shower at midnight (2027-01-01 00:00 WIB).',
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Eliminated DOM-to-Canvas rendering drift on iOS Safari',
+          description:
+            'Authored a pure HTML5 Canvas 1080×1920px layout engine with dynamic word-wrapping and document.fonts.ready checks so typography and album covers export sharply on mobile.',
+        },
+        {
+          title: 'Resolved browser CORS & deep-link redirect issues',
+          description:
+            'Routed external music search queries through a lightweight /api/songs Vercel serverless function plus Vite dev middleware.',
+        },
+        {
+          title: 'Secured public anonymous interactions without login friction',
+          description:
+            'Blocked direct table UPDATE policies in Supabase RLS and delegated likes and moderation reports to hardened PostgreSQL RPC functions.',
+        },
+        {
+          title: 'Refined mobile-first canvas UX',
+          description:
+            'Used 100dvh, viewport-fit=cover, unified Pointer Events, and history.pushState / popstate sync so hardware back buttons and swipe-back gestures naturally close wish pop-ups.',
+        },
+      ],
+      caseStudyDetails: {
+        roleResponsibility:
+          'Owned end-to-end product design and solo full-stack engineering: custom HTML5 Canvas starfield & 1080×1920px PNG exporter, bilingual wizard UX, Vercel serverless Deezer proxy (/api/songs), Supabase RLS + PL/pgSQL RPC architecture, Web Audio ambience, and production deployment via Vercel & Cloudflare DNS.',
+        keyMetrics: [
+          'Zero-Login 7-Step Bilingual Wrapped Wizard (ID | EN)',
+          '1080×1920px Pure Canvas PNG Export · 3 Selectable Themes',
+          'Supabase RLS + Security Definer RPCs · Auto-Hide at ≥3 Reports',
+        ],
+        architectureNotes:
+          'Separates the viral client-side recap & Canvas PNG pipeline from the moderated collective wish sky backed by Supabase PostgreSQL (RLS + hardened RPCs) and a thin /api/songs Vercel Serverless proxy for CORS-safe Deezer search and 30s previews.',
+      },
+      mermaidDiagram: `flowchart LR
+    U(["Visitor (Zero Login)"]) --> W["7-Step Bilingual Wrapped Wizard (ID | EN)"]
+    W -->|"Debounced Query"| API["Vercel Serverless /api/songs"]
+    API -->|"Artwork & 30s Preview"| Deezer["Deezer Public Search API"]
+    W --> Canvas["1080×1920px Canvas PNG Exporter (3 Themes)"]
+    Canvas --> Share(["Web Share API / IG Story"])
+    U -->|"Launch 2027 Wish"| Mod["Profanity / Link Filter & Rate Limit"]
+    Mod --> DB[("Supabase PostgreSQL (RLS + RPCs)")]
+    DB <-->|"Reactions & Auto-Hide ≥3"| Sky(["3-Layer Interactive Starfield Sky"])`,
+    },
     {
       id: 'eventsclick',
       title: 'EventsClick — Corporate Portfolio & Marketing Platform',
@@ -549,6 +703,145 @@ const projectsByLang: Record<Language, Project[]> = {
     },
   ],
   en: [
+    {
+      id: 'skyear-2026',
+      title: 'Skyear 2026',
+      subtitle: 'Interactive Year-End Recap & Collective 2027 Wish Wall',
+      category: 'Web & Fullstack',
+      roles: ['Product Designer', 'Solo Full-Stack Engineer'],
+      period: 'December 2026',
+      summary:
+        'A zero-login seasonal web experience blending intimate 2026 self-reflection with a real-time collective night sky of 2027 wishes—built with an interactive HTML5 starfield, live song search, client-side 9:16 IG Story card export, and Supabase.',
+      problem:
+        'Year-end recaps are widely shared on social media, yet most are locked behind accounts or static templates with short engagement spans.',
+      solution:
+        'Skyear 2026 pairs two complementary loops: (1) Personal Reflection (Viral Loop) — a frictionless, no-signup 7-step bilingual (ID | EN) Wrapped wizard that transforms a user’s year, including their song of the year and a short personal letter, into an editorial 9:16 Instagram Story card; and (2) Collective Experience (Retention Loop) — a shared interactive sky where users launch a wish for 2027 as a glowing star, explore anonymous wishes from others, send reactions ("Aamiin / Manifesting ✨"), and revisit their own star.',
+      deliverables: [
+        'Interactive 3-Layer HTML5 Starfield Canvas',
+        '7-Step Bilingual Wrapped Wizard (ID | EN)',
+        'Live Deezer Song Search Proxy & 30s Audio Preview',
+        '1080×1920px Client-Side 9:16 PNG Exporter (3 Themes)',
+        'Moderated Supabase Collective 2027 Wish Wall',
+        'Ambient Web Audio & Midnight Celebration Mode',
+      ],
+      techStack: [
+        'React',
+        'Vite',
+        'TypeScript',
+        'Tailwind CSS',
+        'HTML5 Canvas API',
+        'Web Audio API',
+        'Web Share API',
+        'Supabase (PostgreSQL / RLS / RPC)',
+        'Vercel Serverless Functions',
+        'Deezer Public Search API',
+        'Cloudflare DNS',
+        'Vercel Analytics',
+        'Creative Engineering',
+        'UI/UX Design',
+      ],
+      workflowSteps: [
+        '7-Step Bilingual 2026 Recap Wizard',
+        'Live Song Search (/api/songs Proxy)',
+        'Client-Side 9:16 Canvas PNG Export',
+        'Launch 2027 Wish Star to Collective Sky',
+      ],
+      image: '/images/skyear/cover.png',
+      gallery: [
+        {
+          src: '/images/skyear/cover.png',
+          alt: 'Skyear 2026 celestial landing view with interactive starfield canvas',
+          caption: 'Cover & 3-Layer Celestial Starfield',
+        },
+        {
+          src: '/images/skyear/card-preview.png',
+          alt: 'Skyear 2026 9:16 Instagram Story wrapped card export preview',
+          caption: '1080×1920px Client-Side 9:16 Story Card Export',
+        },
+        {
+          src: '/images/skyear/mobile-sky.png',
+          alt: 'Skyear 2026 mobile-first collective 2027 wish wall sky view',
+          caption: 'Mobile-First Collective 2027 Wish Wall',
+        },
+      ],
+      demoUrl: 'https://skyear2026.yylabs.my.id',
+      githubUrl: 'https://github.com/yonandaganteng/skyear',
+      accentColor: 'from-[#0B132B] via-[#1C2A4A] to-[#D49B00]',
+      keyFeatures: [
+        {
+          title: 'Interactive 3-Layer Starfield Canvas',
+          description:
+            'Custom HTML5 Canvas rendering a deep-navy celestial sky with organic star placement (rejection sampling), twinkling micro-stardust, random shooting stars, parallax motion, and mobile-optimized pointer hitboxes (28px+) with ghost-click protection.',
+        },
+        {
+          title: '7-Step Bilingual Wrapped Wizard (ID | EN)',
+          description:
+            'Captures name, best moment, song of the year, biggest lesson, proudest moment, one word for 2026, and an optional short note to someone—complete with instant language switching without resetting form state.',
+        },
+        {
+          title: 'Live Song Search & 30s Audio Preview',
+          description:
+            'Integrated Deezer Search API through a custom Vercel Serverless proxy (/api/songs) with debounced search, album artwork, 30-second audio playback, quick picks, and manual fallback.',
+        },
+        {
+          title: '100% Client-Side 9:16 PNG Exporter (1080×1920px)',
+          description:
+            'Native HTML5 Canvas renderer featuring dynamic vertical flow layout, Instagram Story safe zones, 3 selectable themes (Midnight Navy, Mustard Glow, Starlight Minimalist), font-readiness synchronization (document.fonts.ready), CORS-safe artwork fallbacks, and native mobile sharing via Web Share API (navigator.share).',
+        },
+        {
+          title: 'Moderated Collective Wish Wall',
+          description:
+            'Powered by Supabase PostgreSQL with Row Level Security (RLS), security definer RPCs for safe reaction increments and auto-hide reporting (≥3 reports), layered profanity/leetspeak/link moderation, client-side rate limiting, launch-to-sky animation, and localStorage "My Star" highlighting.',
+        },
+        {
+          title: 'Ambient Web Audio & Midnight Celebration Mode',
+          description:
+            'Lightweight zero-asset ambient sound synthesizer via Web Audio API plus a real-time countdown that transitions automatically into a 2027 celebration banner and meteor shower at midnight (2027-01-01 00:00 WIB).',
+        },
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Eliminated DOM-to-Canvas rendering drift on iOS Safari',
+          description:
+            'Authored a pure HTML5 Canvas 1080×1920px layout engine with dynamic word-wrapping and document.fonts.ready checks so typography and album covers export sharply on mobile.',
+        },
+        {
+          title: 'Resolved browser CORS & deep-link redirect issues',
+          description:
+            'Routed external music search queries through a lightweight /api/songs Vercel serverless function plus Vite dev middleware.',
+        },
+        {
+          title: 'Secured public anonymous interactions without login friction',
+          description:
+            'Blocked direct table UPDATE policies in Supabase RLS and delegated likes and moderation reports to hardened PostgreSQL RPC functions.',
+        },
+        {
+          title: 'Refined mobile-first canvas UX',
+          description:
+            'Used 100dvh, viewport-fit=cover, unified Pointer Events, and history.pushState / popstate sync so hardware back buttons and swipe-back gestures naturally close wish pop-ups.',
+        },
+      ],
+      caseStudyDetails: {
+        roleResponsibility:
+          'Owned end-to-end product design and solo full-stack engineering: custom HTML5 Canvas starfield & 1080×1920px PNG exporter, bilingual wizard UX, Vercel serverless Deezer proxy (/api/songs), Supabase RLS + PL/pgSQL RPC architecture, Web Audio ambience, and production deployment via Vercel & Cloudflare DNS.',
+        keyMetrics: [
+          'Zero-Login 7-Step Bilingual Wrapped Wizard (ID | EN)',
+          '1080×1920px Pure Canvas PNG Export · 3 Selectable Themes',
+          'Supabase RLS + Security Definer RPCs · Auto-Hide at ≥3 Reports',
+        ],
+        architectureNotes:
+          'Separates the viral client-side recap & Canvas PNG pipeline from the moderated collective wish sky backed by Supabase PostgreSQL (RLS + hardened RPCs) and a thin /api/songs Vercel Serverless proxy for CORS-safe Deezer search and 30s previews.',
+      },
+      mermaidDiagram: `flowchart LR
+    U(["Visitor (Zero Login)"]) --> W["7-Step Bilingual Wrapped Wizard (ID | EN)"]
+    W -->|"Debounced Query"| API["Vercel Serverless /api/songs"]
+    API -->|"Artwork & 30s Preview"| Deezer["Deezer Public Search API"]
+    W --> Canvas["1080×1920px Canvas PNG Exporter (3 Themes)"]
+    Canvas --> Share(["Web Share API / IG Story"])
+    U -->|"Launch 2027 Wish"| Mod["Profanity / Link Filter & Rate Limit"]
+    Mod --> DB[("Supabase PostgreSQL (RLS + RPCs)")]
+    DB <-->|"Reactions & Auto-Hide ≥3"| Sky(["3-Layer Interactive Starfield Sky"])`,
+    },
     {
       id: 'eventsclick',
       title: 'EventsClick — Corporate Portfolio & Marketing Platform',
