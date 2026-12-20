@@ -12,11 +12,27 @@ interface MermaidRendererProps {
 export function MermaidRenderer({ chart, title }: MermaidRendererProps) {
   const reactId = useId();
   const renderCounterRef = useRef(0);
-  const [svgOutput, setSvgOutput] = useState<string>("");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [renderResult, setRenderResult] = useState<{
+    chart: string;
+    svg: string;
+    error: string | null;
+  } | null>(null);
   const [showSource, setShowSource] = useState(false);
   const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
+
+  const isCurrent = renderResult?.chart === chart;
+  const svgOutput = isCurrent ? renderResult.svg : "";
+  const errorMessage = isCurrent ? renderResult.error : null;
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,17 +84,18 @@ export function MermaidRenderer({ chart, title }: MermaidRendererProps) {
         const { svg } = await mermaid.render(renderId, chart);
 
         if (!cancelled) {
-          setSvgOutput(svg);
-          setErrorMessage(null);
+          setRenderResult({ chart, svg, error: null });
         }
       } catch (err) {
         if (!cancelled) {
-          setErrorMessage(
-            err instanceof Error
-              ? err.message
-              : "Failed to render Mermaid diagram."
-          );
-          setSvgOutput("");
+          setRenderResult({
+            chart,
+            svg: "",
+            error:
+              err instanceof Error
+                ? err.message
+                : "Failed to render Mermaid diagram.",
+          });
         }
       }
     }
@@ -94,7 +111,10 @@ export function MermaidRenderer({ chart, title }: MermaidRendererProps) {
     try {
       await navigator.clipboard.writeText(chart);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }

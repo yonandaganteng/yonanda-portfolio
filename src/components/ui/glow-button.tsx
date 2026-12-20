@@ -184,30 +184,22 @@ function paint(rim: ReturnType<typeof pill>, h: number, f: number, blue: number[
   return `conic-gradient(${stops.join(",")})`
 }
 
-const CSS = `
-.glow-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
-  padding:.85em 1.9em;border:0;border-radius:9999px;background:#050507;color:#fff;font:inherit;font-weight:500;
-  line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08),0 0 .35em .06em rgb(0 0 0 / .55);
-  --glow-ring:max(1px,.095em);--glow-blur:.072em;--glow-haze:.145em}
-.glow-btn:focus-visible{outline:2px solid rgb(255 255 255 / .7);outline-offset:3px}
-.glow-btn:disabled{cursor:not-allowed;opacity:.5}
-.glow-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:inherit}
-.glow-fx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:plus-lighter}
-.glow-fx[data-layer=bloom]{filter:blur(var(--glow-blur))}
-.glow-fx[data-layer=haze]{filter:blur(var(--glow-haze));opacity:.45}
-.glow-ring{position:absolute;inset:0;border-radius:inherit;padding:var(--glow-ring);background:var(--glow-arcs,none);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.glow-fx[data-layer] .glow-ring{inset:calc(var(--glow-ring) * -.25);padding:calc(var(--glow-ring) * 1.5)}
-`
-
 export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(function GlowButton(
   { trigger = "always", duration = 5.4, colors = ["#06b6d4", "#ec4899"], type = "button", className, children, ...props },
   ref
 ) {
-  const local = React.useRef<HTMLButtonElement>(null)
-  React.useImperativeHandle(ref, () => local.current!)
+  const local = React.useRef<HTMLButtonElement | null>(null)
+  const setButtonRef = React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      local.current = node
+      if (typeof ref === "function") {
+        ref(node)
+      } else if (ref) {
+        ref.current = node
+      }
+    },
+    [ref]
+  )
   const [blue, magenta] = colors
   const disabled = !!props.disabled
 
@@ -242,8 +234,8 @@ export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(f
       raf = requestAnimationFrame(tick)
     }
 
-    function sync() {
-      const still = motion.matches || el!.disabled
+    const sync = () => {
+      const still = motion.matches || el.disabled
       const play = !still && visible && (trigger === "always" || hovered || stopAt < Infinity)
       if (still) frame = 0
       if (play && !raf) {
@@ -304,8 +296,7 @@ export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(f
   }, [trigger, duration, blue, magenta, disabled])
 
   return (
-    <button ref={local} type={type} className={className ? `glow-btn ${className}` : "glow-btn"} {...props}>
-      <style>{CSS}</style>
+    <button ref={setButtonRef} type={type} className={className ? `glow-btn ${className}` : "glow-btn"} {...props}>
       <span className="glow-fx" data-layer="haze" aria-hidden>
         <span className="glow-ring" />
       </span>

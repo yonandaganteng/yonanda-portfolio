@@ -452,9 +452,9 @@ export function LiveVisualSection() {
 
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex min-w-0 flex-1 items-center gap-2.5">
                             <span
-                              className={`flex h-9 w-9 items-center justify-center rounded-xl border ${
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                                 isActive
                                   ? `${tokens.accentBorder} bg-white/[0.08] text-white`
                                   : "border-white/10 bg-white/[0.03] text-neutral-300"
@@ -462,11 +462,11 @@ export function LiveVisualSection() {
                             >
                               <Icon className="h-4 w-4" />
                             </span>
-                            <div>
-                              <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                            <div className="min-w-0">
+                              <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                                 DECK 0{idx + 1} · {item.tool}
                               </span>
-                              <h4 className="text-sm sm:text-base font-semibold text-neutral-100">
+                              <h4 className="text-sm sm:text-base font-semibold text-neutral-100 leading-snug">
                                 <button
                                   type="button"
                                   onClick={() => {

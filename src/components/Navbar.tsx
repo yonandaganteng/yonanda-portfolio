@@ -104,12 +104,12 @@ export function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
+          <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {t.nav.items.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="whitespace-nowrap rounded-xl px-2.5 lg:px-3 py-2 text-xs lg:text-sm text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                  className="whitespace-nowrap rounded-xl px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                 >
                   {item.label}
                 </a>
@@ -165,7 +165,7 @@ export function Navbar() {
                     className={`relative inline-flex h-2.5 w-2.5 rounded-full transition-colors duration-300 ${tokens.swatchDot}`}
                   />
                 </span>
-                <span className="hidden lg:inline whitespace-nowrap">
+                <span className="hidden xl:inline whitespace-nowrap">
                   {t.nav.stageMode}
                 </span>
                 <ChevronDown
@@ -260,7 +260,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? t.nav.closeMenuAria : t.nav.openMenuAria}
-              className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-neutral-200 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-neutral-200 transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -275,7 +275,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 rounded-2xl border border-white/10 bg-neutral-900/95 p-3.5 backdrop-blur-xl shadow-2xl md:hidden"
+              className="mt-2 rounded-2xl border border-white/10 bg-neutral-900/95 p-3.5 backdrop-blur-xl shadow-2xl lg:hidden"
             >
               <ul className="flex flex-col gap-1">
                 {t.nav.items.map((item) => (

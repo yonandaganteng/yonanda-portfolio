@@ -1,7 +1,7 @@
 "use client"
 
 import React, { forwardRef, useMemo, useRef, useEffect } from "react"
-import { motion, useAnimationFrame } from "framer-motion"
+import { motion, useAnimationFrame, useReducedMotion } from "framer-motion"
 
 interface TextProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode
@@ -26,16 +26,36 @@ export const VariableFontCursorProximity = forwardRef<HTMLSpanElement, TextProps
     },
     ref
   ) => {
+    const prefersReducedMotion = useReducedMotion()
     const letterRefs = useRef<(HTMLSpanElement | null)[]>([])
     const mousePos = useRef({ x: -9999, y: -9999 })
+    const hasPointerMovedRef = useRef(false)
+    const dirtyRef = useRef(false)
 
     useEffect(() => {
+      if (prefersReducedMotion) return
+
       const handleMouseMove = (e: MouseEvent) => {
         mousePos.current = { x: e.clientX, y: e.clientY }
+        hasPointerMovedRef.current = true
+        dirtyRef.current = true
       }
+
+      const markDirty = () => {
+        if (hasPointerMovedRef.current) {
+          dirtyRef.current = true
+        }
+      }
+
       window.addEventListener("mousemove", handleMouseMove, { passive: true })
-      return () => window.removeEventListener("mousemove", handleMouseMove)
-    }, [])
+      window.addEventListener("scroll", markDirty, { passive: true })
+      window.addEventListener("resize", markDirty, { passive: true })
+      return () => {
+        window.removeEventListener("mousemove", handleMouseMove)
+        window.removeEventListener("scroll", markDirty)
+        window.removeEventListener("resize", markDirty)
+      }
+    }, [prefersReducedMotion])
 
     const parsedSettings = useMemo(() => {
       const parse = (str: string) => {
@@ -56,7 +76,10 @@ export const VariableFontCursorProximity = forwardRef<HTMLSpanElement, TextProps
     }, [fromFontVariationSettings, toFontVariationSettings])
 
     useAnimationFrame(() => {
-      if (!containerRef.current) return
+      if (prefersReducedMotion || !dirtyRef.current || !containerRef.current) {
+        return
+      }
+      dirtyRef.current = false
       const { x: mx, y: my } = mousePos.current
 
       letterRefs.current.forEach((el) => {
@@ -91,7 +114,12 @@ export const VariableFontCursorProximity = forwardRef<HTMLSpanElement, TextProps
     })
 
     const words = String(children).split(" ")
+    const totalChars = words.reduce((sum, word) => sum + word.length, 0)
     let charIndex = 0
+
+    useEffect(() => {
+      letterRefs.current.length = totalChars
+    }, [totalChars])
 
     return (
       <span ref={ref} className={`inline-block ${className}`} {...props}>

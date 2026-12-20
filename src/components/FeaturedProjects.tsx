@@ -45,6 +45,9 @@ function getCardSpanClass(index: number, total: number): string {
     }
     return "md:col-span-1 lg:col-span-2";
   }
+  if (total === 8 && index >= 6) {
+    return "md:col-span-1 lg:col-span-3";
+  }
   return "md:col-span-1 lg:col-span-2";
 }
 

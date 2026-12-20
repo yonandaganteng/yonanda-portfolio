@@ -30,6 +30,7 @@ export function MaskedTextReveal({
   as = "span",
 }: MaskedTextRevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const MotionWrapper = as === "div" ? motion.div : motion.span;
   const MotionInner = as === "div" ? motion.div : motion.span;
 
   const hiddenState = prefersReducedMotion
@@ -46,26 +47,29 @@ export function MaskedTextReveal({
     },
   };
 
-  // Small vertical/horizontal bleed guard prevents clipping serif descenders & italic overhang.
-  const WrapperTag = as;
-
+  // Observe the non-transformed outer wrapper so the translated inner element
+  // never stays clipped outside the IntersectionObserver viewport check.
   return (
-    <WrapperTag
+    <MotionWrapper
+      initial="hidden"
+      {...(trigger === "mount"
+        ? { animate: "visible" }
+        : {
+            whileInView: "visible",
+            viewport: { once: true, amount: "some" },
+          })}
       className={`block overflow-hidden py-[0.06em] -my-[0.06em] px-[0.04em] -mx-[0.04em] ${className}`}
     >
       <MotionInner
-        initial={hiddenState}
-        {...(trigger === "mount"
-          ? { animate: visibleState }
-          : {
-              whileInView: visibleState,
-              viewport: { once: true, amount: 0.25 },
-            })}
+        variants={{
+          hidden: hiddenState,
+          visible: visibleState,
+        }}
         className={`block will-change-transform ${innerClassName}`}
       >
         {children}
       </MotionInner>
-    </WrapperTag>
+    </MotionWrapper>
   );
 }
 

@@ -246,7 +246,7 @@ export function Footer() {
         </motion.div>
 
         {/* Minimal Footer Bottom Strip */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-7 text-xs text-neutral-500 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-7 text-xs text-neutral-500 md:flex-row md:items-center">
           <p>
             © {profileData.copyrightYear}{" "}
             <span className="font-medium text-neutral-300">
@@ -254,6 +254,9 @@ export function Footer() {
             </span>{" "}
             — {profileData.shortTitle}
           </p>
+          <span className="font-mono text-[11px] tracking-wider text-neutral-400">
+            ÿyoobae
+          </span>
           <p className="font-mono text-[11px] text-neutral-500">
             {t.footer.builtWith}
           </p>
